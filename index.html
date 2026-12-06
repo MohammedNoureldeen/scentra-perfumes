@@ -1,0 +1,283 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>SCENTRA — 18 Designer-Inspired Perfumes, Honest Prices</title>
+  <meta name="description" content="Explore 18 SCENTRA Extrait de Parfum creations inspired by iconic designer and niche fragrances, each dressed in a custom botanical bottle cover and collector box." />
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="assets/store.js?v=6"></script>
+  <link rel="stylesheet" href="assets/store.css?v=6">
+</head>
+<body>
+  <header id="site-header" class="contents"></header>
+
+  <main>
+    <!-- HERO SLIDESHOW -->
+    <section class="relative -mt-16 lg:-mt-[88px] h-[88vh] min-h-[560px] max-h-[920px] overflow-hidden bg-obsidian" id="hero">
+      <div class="hero-slide is-active absolute inset-0">
+        <img src="assets/hero-noir.jpg" alt="SCENTRA Bottled Noir" class="hero-img absolute inset-0 w-full h-full object-cover object-[70%_center]">
+        <div class="absolute inset-0 bg-gradient-to-r from-black/80 via-black/35 to-transparent"></div>
+        <div class="relative h-full max-w-[1600px] mx-auto px-5 lg:px-10 flex flex-col justify-end pb-20 lg:pb-28">
+          <p class="text-white/85 text-sm font-bold uppercase tracking-[0.2em]">18 Iconic Dupes · Custom Botanical Bottle Covers</p>
+          <h1 class="text-white text-5xl sm:text-6xl lg:text-[74px] leading-[0.95] mt-4 max-w-3xl">Luxury was always overpriced.</h1>
+          <p class="text-white/85 text-lg mt-5 max-w-lg">18 world-famous designer &amp; niche scents — compounded at 30% Extrait strength and dressed in bespoke botanical covers &amp; collector boxes.</p>
+          <div class="flex flex-wrap gap-3 mt-8">
+            <a href="#catalog-showcase" class="h-14 px-8 rounded-full bg-white text-ink font-semibold inline-flex items-center hover:bg-frosted transition">Explore all 18 scents</a>
+            <button onclick="openSearch()" class="h-14 px-8 rounded-full border border-white/70 text-white font-semibold inline-flex items-center gap-2 hover:bg-white/10 transition">Find my designer twin</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="hero-slide absolute inset-0">
+        <img src="assets/life-hand.jpg" alt="SCENTRA Mineral Sauvage in hand" class="hero-img absolute inset-0 w-full h-full object-cover object-center">
+        <div class="absolute inset-0 bg-gradient-to-r from-black/80 via-black/45 to-transparent"></div>
+        <div class="relative h-full max-w-[1600px] mx-auto px-5 lg:px-10 flex flex-col justify-end pb-20 lg:pb-28">
+          <p class="text-white/85 text-sm font-bold uppercase tracking-[0.2em]">3 × 100 ML · Save 1,000 EGP</p>
+          <h2 class="text-white text-5xl sm:text-6xl lg:text-[72px] leading-[0.95] mt-4 max-w-xl">Pick any 3 scents.<br>One custom box.</h2>
+          <div class="flex flex-wrap gap-3 mt-8">
+            <a href="product.html?id=scentra-box" class="h-14 px-8 rounded-full bg-white text-ink font-semibold inline-flex items-center hover:bg-frosted transition">Build your 3-pack</a>
+          </div>
+        </div>
+      </div>
+      <div class="absolute bottom-7 right-5 lg:right-10 flex gap-2 z-10" id="hero-dots"></div>
+    </section>
+
+    <!-- SOCIAL PROOF BAR -->
+    <a href="#reviews" class="block border-b border-black/5">
+      <div class="max-w-[1600px] mx-auto px-5 h-14 flex items-center justify-center gap-2 text-[14px] sm:text-[15px] text-center">
+        <span class="text-star tracking-[1px]">★★★★★</span>
+        <span><b class="text-proof">4.9 stars</b> • <b class="text-proof">7,800+</b> reviews • <b class="text-proof">18</b> designer-inspired Extraits</span>
+      </div>
+    </a>
+
+    <!-- FULL 18-PERFUME SHOWCASE WITH INSTANT TABS -->
+    <section id="catalog-showcase" class="max-w-[1600px] mx-auto px-5 lg:px-10 py-14 lg:py-20">
+      <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-8">
+        <div>
+          <p class="text-sm text-ink/55 font-medium">Custom botanical bottle cover + rigid collector box on every scent</p>
+          <h2 class="text-3xl lg:text-[42px]">The 18 Signature Dupes</h2>
+        </div>
+
+        <!-- Quick Filter Pills -->
+        <div class="flex flex-wrap gap-2" id="home-filter-tabs">
+          <button onclick="filterHomeCatalog('all')" data-htab="all" class="htab px-4 py-2 rounded-full bg-ink text-white text-sm font-semibold transition">All 18 Scents</button>
+          <button onclick="filterHomeCatalog('him')" data-htab="him" class="htab px-4 py-2 rounded-full bg-mist text-ink/80 hover:bg-frosted text-sm font-semibold transition">For Him</button>
+          <button onclick="filterHomeCatalog('her')" data-htab="her" class="htab px-4 py-2 rounded-full bg-mist text-ink/80 hover:bg-frosted text-sm font-semibold transition">For Her</button>
+          <button onclick="filterHomeCatalog('winter')" data-htab="winter" class="htab px-4 py-2 rounded-full bg-mist text-ink/80 hover:bg-frosted text-sm font-semibold transition">Sweet &amp; Winter</button>
+          <button onclick="filterHomeCatalog('fresh')" data-htab="fresh" class="htab px-4 py-2 rounded-full bg-mist text-ink/80 hover:bg-frosted text-sm font-semibold transition">Fresh &amp; Clean</button>
+        </div>
+      </div>
+
+      <div id="grid-popular" class="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-x-4 sm:gap-x-5 gap-y-10"></div>
+    </section>
+
+    <!-- WINTER & NIGHT POWERHOUSES HORIZONTAL CAROUSEL (Exact il-vanto "Winter Launches" Pattern) -->
+    <section class="bg-mist py-16 lg:py-20">
+      <div class="max-w-[1600px] mx-auto px-5 lg:px-10">
+        <div class="flex items-end justify-between mb-8">
+          <div>
+            <p class="text-sm text-ink/55 font-medium">14–18 hour projection monsters</p>
+            <h2 class="text-3xl lg:text-[40px]">Winter &amp; Night Editions</h2>
+          </div>
+          <div class="flex items-center gap-2">
+            <button onclick="document.getElementById('winter-carousel').scrollBy({left:-380,behavior:'smooth'})" class="w-10 h-10 rounded-full bg-white border border-black/10 flex items-center justify-center hover:bg-ink hover:text-white transition" aria-label="Previous">‹</button>
+            <button onclick="document.getElementById('winter-carousel').scrollBy({left:380,behavior:'smooth'})" class="w-10 h-10 rounded-full bg-white border border-black/10 flex items-center justify-center hover:bg-ink hover:text-white transition" aria-label="Next">›</button>
+          </div>
+        </div>
+
+        <div id="winter-carousel" class="flex gap-4 sm:gap-5 overflow-x-auto snap-x snap-mandatory no-scrollbar pb-2"></div>
+      </div>
+    </section>
+
+    <!-- CUSTOMIZABLE 3-BOTTLE BOX BANNER -->
+    <section class="relative h-[76vh] min-h-[500px] max-h-[800px] overflow-hidden">
+      <img src="assets/scentra-studio-hero.jpg" alt="The SCENTRA Box" class="absolute inset-0 w-full h-full object-cover object-[65%_center]">
+      <div class="absolute inset-0 bg-gradient-to-r from-black/85 via-black/45 to-transparent"></div>
+      <div class="relative h-full max-w-[1600px] mx-auto px-5 lg:px-10 flex flex-col justify-end pb-16 lg:pb-24">
+        <p class="text-white/85 text-sm font-bold uppercase tracking-[0.2em]">3 × 100 ML · Save 1,000 EGP + Free Shipping</p>
+        <h2 class="text-white text-4xl sm:text-5xl lg:text-[60px] leading-[0.96] mt-3 max-w-lg">Build your own SCENTRA Box</h2>
+        <p class="text-white/85 text-lg mt-4 max-w-md">Choose any 3 of our 18 perfumes. Each arrives in its own engraved botanical bottle cover &amp; collector box.</p>
+        <a href="product.html?id=scentra-box" class="mt-7 h-14 px-8 rounded-full bg-white text-ink font-semibold inline-flex items-center self-start hover:bg-frosted transition">Customize now</a>
+      </div>
+    </section>
+
+    <!-- CUSTOMER REVIEWS UGC CAROUSEL -->
+    <section id="reviews" class="max-w-[1180px] mx-auto px-5 py-16 lg:py-20">
+      <div class="text-center mb-10">
+        <h2 class="text-3xl lg:text-[40px]">Customers are saying</h2>
+        <p class="mt-2 flex items-center justify-center gap-2"><span class="text-star text-lg tracking-[1px]">★★★★★</span><b>4.9</b><span class="text-ink/55">(7,842 verified reviews)</span></p>
+      </div>
+      <div class="relative">
+        <div id="reviews-track" class="flex gap-4 overflow-x-auto snap-x snap-mandatory no-scrollbar scroll-smooth pb-2"></div>
+        <button onclick="document.getElementById('reviews-track').scrollBy({left:-300,behavior:'smooth'})" class="hidden lg:flex absolute -left-5 top-1/3 w-11 h-11 rounded-full bg-white shadow-md items-center justify-center">‹</button>
+        <button onclick="document.getElementById('reviews-track').scrollBy({left:300,behavior:'smooth'})" class="hidden lg:flex absolute -right-5 top-1/3 w-11 h-11 rounded-full bg-white shadow-md items-center justify-center">›</button>
+      </div>
+    </section>
+
+    <!-- NEW DROPS (6 NEWEST DUPES) -->
+    <section class="max-w-[1600px] mx-auto px-5 lg:px-10 pb-16 lg:pb-20">
+      <div class="flex items-end justify-between mb-8">
+        <div>
+          <p class="text-sm text-ink/55 font-medium">Freshly compounded releases</p>
+          <h2 class="text-3xl lg:text-[40px]">New Drops</h2>
+        </div>
+        <a href="collection.html?tag=new" class="flex items-center gap-2 font-semibold text-sm">View all <span class="w-8 h-8 rounded-full bg-mist flex items-center justify-center">›</span></a>
+      </div>
+      <div id="grid-new" class="grid grid-cols-2 lg:grid-cols-3 gap-x-4 sm:gap-x-5 gap-y-9"></div>
+    </section>
+
+    <!-- PICK YOUR ENERGY -->
+    <section class="bg-mist py-16 lg:py-20">
+      <div class="max-w-[1600px] mx-auto px-5 lg:px-10">
+        <div class="text-center mb-10">
+          <p class="text-sm text-ink/55 font-medium">Our picks for every occasion</p>
+          <h2 class="text-3xl lg:text-[40px]">Pick Your Energy</h2>
+        </div>
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+          <a href="collection.html?f=FRESH,FLORAL,FRUITY" class="group relative aspect-[4/5] md:aspect-[3/4] rounded-card overflow-hidden">
+            <img src="assets/life-shelf.jpg" class="zoom-img absolute inset-0 w-full h-full object-cover" alt="">
+            <div class="absolute inset-0 bg-gradient-to-t from-black/80 via-black/25 to-transparent"></div>
+            <div class="absolute inset-x-0 bottom-0 p-7 text-white"><span class="text-3xl lg:text-4xl font-extrabold uppercase block">Frosted Fresh</span><span class="mt-1.5 text-white/85 block">Azure Mirage · Frosted Avent · Libre Blanc</span></div>
+          </a>
+          <a href="collection.html?f=AMBER,GOURMAND,WOODY" class="group relative aspect-[4/5] md:aspect-[3/4] rounded-card overflow-hidden">
+            <img src="assets/hero-noir.jpg" class="zoom-img absolute inset-0 w-full h-full object-cover object-[75%_center]" alt="">
+            <div class="absolute inset-0 bg-gradient-to-t from-black/80 via-black/25 to-transparent"></div>
+            <div class="absolute inset-x-0 bottom-0 p-7 text-white"><span class="text-3xl lg:text-4xl font-extrabold uppercase block">Noir &amp; Gourmand</span><span class="mt-1.5 text-white/85 block">Honeyed Elixir · Velvet Khamrah · Bourbon Althaïr</span></div>
+          </a>
+          <a href="product.html?id=tester-kit" class="group relative aspect-[4/5] md:aspect-[3/4] rounded-card overflow-hidden">
+            <img src="assets/life-hand.jpg" class="zoom-img absolute inset-0 w-full h-full object-cover" alt="">
+            <div class="absolute inset-0 bg-gradient-to-t from-black/80 via-black/25 to-transparent"></div>
+            <div class="absolute inset-x-0 bottom-0 p-7 text-white"><span class="text-3xl lg:text-4xl font-extrabold uppercase block">Pick-6 Kit</span><span class="mt-1.5 text-white/85 block">Try any 6 × 5 ML — get 450 EGP credited back</span></div>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- WHY SCENTRA -->
+    <section class="max-w-[1600px] mx-auto px-5 lg:px-10 py-16 lg:py-20">
+      <div class="grid grid-cols-2 lg:grid-cols-4 gap-8 text-center">
+        <div><div class="w-12 h-12 mx-auto rounded-full bg-mist flex items-center justify-center" id="ic1"></div><p class="font-bold mt-3">30% Extrait oil</p><p class="text-sm text-ink/55 mt-1">Double the strength of most designer EDTs</p></div>
+        <div><div class="w-12 h-12 mx-auto rounded-full bg-mist flex items-center justify-center" id="ic2"></div><p class="font-bold mt-3">Cash on delivery</p><p class="text-sm text-ink/55 mt-1">Pay when it arrives, anywhere in Egypt</p></div>
+        <div><div class="w-12 h-12 mx-auto rounded-full bg-mist flex items-center justify-center" id="ic3"></div><p class="font-bold mt-3">Botanical Covers &amp; Boxes</p><p class="text-sm text-ink/55 mt-1">Custom ingredient artwork + rigid collector box</p></div>
+        <div><div class="w-12 h-12 mx-auto rounded-full bg-mist flex items-center justify-center" id="ic4"></div><p class="font-bold mt-3">Test before you open</p><p class="text-sm text-ink/55 mt-1">Free 2 ML tester taped outside every box</p></div>
+      </div>
+    </section>
+
+    <!-- FAQ -->
+    <section id="faq" class="bg-mist py-16 lg:py-20">
+      <div class="max-w-[1200px] mx-auto px-5 lg:px-10 grid grid-cols-1 lg:grid-cols-12 gap-10">
+        <div class="lg:col-span-4">
+          <h2 class="text-4xl lg:text-5xl">FAQ</h2>
+          <p class="mt-3 text-lg text-ink/70">All your questions, answered.</p>
+          <div class="mt-6 text-sm text-ink/60 space-y-1">
+            <p>Saturday to Thursday: 10am – 10pm</p>
+            <p>Average WhatsApp reply: under 1 hour</p>
+          </div>
+        </div>
+        <div class="lg:col-span-8 bg-white rounded-card divide-y divide-black/5" id="faq-list"></div>
+      </div>
+    </section>
+  </main>
+
+  <div id="site-footer"></div>
+
+  <script>
+    renderChrome({ transparent: true, active: 'home' });
+
+    function filterHomeCatalog(tab) {
+      document.querySelectorAll('.htab').forEach(btn => {
+        const on = btn.dataset.htab === tab;
+        btn.className = on
+          ? 'htab px-4 py-2 rounded-full bg-ink text-white text-sm font-semibold transition'
+          : 'htab px-4 py-2 rounded-full bg-mist text-ink/80 hover:bg-frosted text-sm font-semibold transition';
+      });
+      const allPerfumes = perfumes();
+      const filtered = allPerfumes.filter(p => {
+        if (tab === 'all') return true;
+        if (tab === 'him') return p.gender === 'him' || p.gender === 'unisex';
+        if (tab === 'her') return p.gender === 'her' || p.gender === 'unisex';
+        return (p.tags || []).includes(tab);
+      });
+      document.getElementById('grid-popular').innerHTML = filtered.map(p => productCard(p)).join('');
+    }
+    filterHomeCatalog('all');
+
+    // Winter Carousel (Exact il-vanto custom dark/warm footer panel style)
+    const winterIds = ['honeyed-elixir', 'velvet-khamrah', 'bourbon-althair', 'nomade-smoke', 'golden-naxos', 'chestnut-flame'];
+    document.getElementById('winter-carousel').innerHTML = winterIds.map(id => {
+      const p = getProduct(id);
+      return `
+        <a href="product.html?id=${p.id}" class="group snap-start shrink-0 w-[76vw] sm:w-[44%] lg:w-[calc(33.333%-14px)] rounded-card overflow-hidden bg-obsidian text-white flex flex-col">
+          <div class="relative aspect-square overflow-hidden bg-card">
+            <img src="${p.img}" alt="${p.name}" class="hover-bottle-img w-full h-full object-cover">
+            ${noteHoverOverlay(p)}
+            ${familyPill(p.family, 'sm:group-hover:opacity-0 sm:group-focus-visible:opacity-0 transition-opacity duration-200')}
+          </div>
+          <div class="p-5 flex-1 flex flex-col justify-between gap-2 bg-obsidian">
+            <div>
+              <p class="text-xs text-concrete truncate">Inspired by ${p.inspired}</p>
+              <p class="font-bold text-lg mt-0.5">${p.name} · 100 ML</p>
+              <p class="text-xs text-white/65 mt-1 truncate">Cover art: ${p.coverArt}</p>
+            </div>
+            <div class="flex items-center justify-between pt-2 border-t border-white/10">
+              <span class="font-bold">${fmt(p.price)}</span>
+              <span class="text-xs font-semibold text-concrete group-hover:text-white transition">Shop scent →</span>
+            </div>
+          </div>
+        </a>`;
+    }).join('');
+
+    // New Drops (6 cards)
+    document.getElementById('grid-new').innerHTML = ['azure-mirage', 'silk-delina', 'cerise-noire', 'espresso-femme', 'royal-stallion', 'golden-naxos']
+      .map(id => productCard(getProduct(id))).join('');
+
+    // Reviews
+    document.getElementById('reviews-track').innerHTML = REVIEWS.map((r) => {
+      const p = getProduct(r.product);
+      return `
+        <div class="snap-start shrink-0 w-[78vw] sm:w-[46%] lg:w-[calc(25%-12px)] bg-[#f0f2f6] rounded-lg overflow-hidden flex flex-col">
+          <img src="${r.img}" class="w-full aspect-square object-cover bg-card" alt="">
+          <div class="p-5 flex-1 flex flex-col">
+            <span class="text-star tracking-[1px]">★★★★★</span>
+            <p class="mt-2 text-[15px] leading-relaxed line-clamp-4 flex-1" dir="auto">${r.text}</p>
+            <p class="mt-4 font-bold text-sm">${r.name} <span class="font-normal text-ink/50">· ${r.city}</span></p>
+            <a href="product.html?id=${p.id}" class="text-sm text-ink/60 underline underline-offset-2">${p.name}</a>
+          </div>
+        </div>`;
+    }).join('');
+
+    document.getElementById('ic1').innerHTML = ICON.drop;
+    document.getElementById('ic2').innerHTML = ICON.cash;
+    document.getElementById('ic3').innerHTML = ICON.truck;
+    document.getElementById('ic4').innerHTML = ICON.shield;
+
+    const FAQ = [
+      ['What makes SCENTRA bottles and covers unique?', 'Every SCENTRA 100 ML Extrait bottle is wrapped in a custom matte botanical cover (Obsidian Black, Smoked Charcoal, or Frosted White) illustrated with the exact raw ingredients inside, and comes with a rigid embossed SCENTRA collector box.'],
+      ['How close are SCENTRA scents to the designer originals?', 'We formulate using fine Grasse fragrance oils matched to the iconic scent profile, then boost oil concentration to 30% Extrait de Parfum so projection and skin longevity last 12–16+ hours.'],
+      ['How does delivery and cash on delivery work?', 'We deliver all over Egypt in 1–3 working days. Pay cash on delivery, Visa/Mastercard, InstaPay, or valU. Free shipping on orders over 2,000 EGP (including The SCENTRA Box).'],
+      ['What if I want to test before opening the bottle?', 'Every 50 ML and 100 ML bottle arrives with a free 2 ML sample spray outside the sealed box. Try the 2 ML spray first — if it’s not for you, return the unopened box within 14 days.'],
+      ['Can I mix any of the 18 perfumes in The SCENTRA Box?', 'Yes! Pick any 3 of our 18 scents in 100 ML size for 2,450 EGP (saving up to 1,300 EGP + unlocking free shipping).'],
+    ];
+    document.getElementById('faq-list').innerHTML = FAQ.map(([q, a], i) => `
+      <details class="group px-6" ${i === 0 ? 'open' : ''}>
+        <summary class="flex items-center justify-between py-5 font-bold text-lg gap-4">${q}<span class="w-8 h-8 shrink-0 rounded-full bg-mist flex items-center justify-center">${ICON.chevD}</span></summary>
+        <p class="pb-5 -mt-1 text-ink/70 leading-relaxed">${a}</p>
+      </details>`).join('');
+
+    const slides = [...document.querySelectorAll('.hero-slide')];
+    const dots = document.getElementById('hero-dots');
+    let cur = 0;
+    function show(i) {
+      cur = i;
+      slides.forEach((s, k) => s.classList.toggle('is-active', k === i));
+      dots.innerHTML = slides.map((_, k) => `<button onclick="show(${k})" class="h-1.5 rounded-full transition-all ${k === i ? 'w-8 bg-white' : 'w-4 bg-white/45'}" aria-label="Slide ${k + 1}"></button>`).join('');
+    }
+    show(0);
+    setInterval(() => show((cur + 1) % slides.length), 6500);
+  </script>
+</body>
+</html>

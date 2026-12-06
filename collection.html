@@ -1,0 +1,268 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Shop Perfumes — SCENTRA</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="assets/store.js?v=6"></script>
+  <link rel="stylesheet" href="assets/store.css?v=6">
+</head>
+<body>
+  <header id="site-header" class="contents"></header>
+
+  <main>
+    <!-- Full-Bleed Bundle Promo Banner (Exact il-vanto Collection Header Pattern) -->
+    <section class="relative h-[340px] sm:h-[420px] overflow-hidden bg-obsidian">
+      <img src="assets/scentra-studio-hero.jpg" alt="The SCENTRA Box" class="absolute inset-0 w-full h-full object-cover object-[68%_center] opacity-85">
+      <div class="absolute inset-0 bg-gradient-to-r from-black/85 via-black/50 to-transparent"></div>
+      <div class="relative h-full max-w-[1600px] mx-auto px-5 lg:px-10 flex flex-col justify-end pb-10 sm:pb-14">
+        <p class="text-white/80 text-xs sm:text-sm font-bold uppercase tracking-[0.2em]">3 × 100 ML · SAVE 600 EGP</p>
+        <h1 id="col-hero-title" class="text-white text-3xl sm:text-5xl lg:text-[50px] leading-[0.98] mt-2 max-w-md">Your whole collection in one box.</h1>
+        <a href="product.html?id=scentra-box" class="mt-5 h-12 px-7 rounded-full bg-white text-ink font-semibold text-sm inline-flex items-center self-start hover:bg-frosted transition">Customize now</a>
+      </div>
+    </section>
+
+    <!-- Collection Title & Toolbar -->
+    <section class="max-w-[1600px] mx-auto px-5 lg:px-10 pt-10 pb-20">
+      <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 pb-6 border-b border-black/10">
+        <div>
+          <nav class="text-xs text-ink/50 mb-2">
+            <a href="index.html" class="hover:text-ink">Home</a>
+            <span class="mx-1.5">/</span>
+            <span id="col-breadcrumb" class="text-ink font-medium">All Perfumes</span>
+          </nav>
+          <div class="flex items-baseline gap-3">
+            <h2 id="col-title" class="text-3xl sm:text-4xl">All Perfumes</h2>
+            <span id="col-count" class="text-sm text-ink/55 font-medium">(8 products)</span>
+          </div>
+        </div>
+
+        <!-- Instant Designer Search + Sort -->
+        <div class="flex flex-wrap items-center gap-3">
+          <div class="relative flex-1 sm:flex-initial sm:w-64">
+            <input
+              id="col-search"
+              type="text"
+              placeholder="Filter by designer (e.g. Sauvage)..."
+              oninput="applyFilters()"
+              class="w-full h-11 pl-4 pr-9 rounded-full border border-black/15 text-sm focus:outline-none focus:border-ink"
+            />
+          </div>
+
+          <div class="flex items-center gap-2 text-sm">
+            <span class="text-ink/55 hidden sm:inline">Sort by:</span>
+            <select id="col-sort" onchange="applyFilters()" class="py-2.5 pl-4 pr-9 rounded-full border border-black/15 bg-white font-semibold text-sm focus:outline-none focus:border-ink">
+              <option value="featured">Featured</option>
+              <option value="reviews">Most Reviewed</option>
+              <option value="price-asc">Price, low to high</option>
+              <option value="price-desc">Price, high to low</option>
+            </select>
+          </div>
+        </div>
+      </div>
+
+      <!-- 2-Column Layout: Left Filter Sidebar + Right 3-Col Product Grid -->
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 pt-8">
+        <!-- Desktop Sidebar Filters -->
+        <aside id="filter-sidebar" class="hidden lg:block lg:col-span-3 space-y-6">
+          <div class="flex items-center justify-between">
+            <span class="font-bold text-base">Filters</span>
+            <button onclick="resetFilters()" class="text-xs font-semibold underline text-ink/60 hover:text-ink">Clear all</button>
+          </div>
+
+          <!-- Gender Filter -->
+          <details open class="border-t border-black/10 pt-5">
+            <summary class="flex items-center justify-between font-bold text-sm mb-3">
+              <span>Target gender</span>
+              <span class="chev transition">▾</span>
+            </summary>
+            <div class="space-y-2.5 text-sm" id="gender-filters">
+              <label class="flex items-center gap-2.5 cursor-pointer"><input type="radio" name="gfilter" value="all" checked onchange="applyFilters()" class="accent-black"><span>All</span></label>
+              <label class="flex items-center gap-2.5 cursor-pointer"><input type="radio" name="gfilter" value="him" onchange="applyFilters()" class="accent-black"><span>For Him</span></label>
+              <label class="flex items-center gap-2.5 cursor-pointer"><input type="radio" name="gfilter" value="her" onchange="applyFilters()" class="accent-black"><span>For Her</span></label>
+              <label class="flex items-center gap-2.5 cursor-pointer"><input type="radio" name="gfilter" value="unisex" onchange="applyFilters()" class="accent-black"><span>Unisex</span></label>
+            </div>
+          </details>
+
+          <!-- Scent Family Filter -->
+          <details open class="border-t border-black/10 pt-5">
+            <summary class="flex items-center justify-between font-bold text-sm mb-3">
+              <span>Scent family</span>
+              <span class="chev transition">▾</span>
+            </summary>
+            <div class="flex flex-wrap gap-2" id="family-pills"></div>
+          </details>
+
+          <!-- Category Filter -->
+          <details open class="border-t border-black/10 pt-5">
+            <summary class="flex items-center justify-between font-bold text-sm mb-3">
+              <span>Collection</span>
+              <span class="chev transition">▾</span>
+            </summary>
+            <div class="space-y-2.5 text-sm">
+              <label class="flex items-center gap-2.5 cursor-pointer"><input type="radio" name="tfilter" value="all" checked onchange="applyFilters()" class="accent-black"><span>All Creations</span></label>
+              <label class="flex items-center gap-2.5 cursor-pointer"><input type="radio" name="tfilter" value="bestseller" onchange="applyFilters()" class="accent-black"><span>Bestsellers</span></label>
+              <label class="flex items-center gap-2.5 cursor-pointer"><input type="radio" name="tfilter" value="new" onchange="applyFilters()" class="accent-black"><span>New Drops</span></label>
+            </div>
+          </details>
+
+          <!-- Discovery Kit Callout Card -->
+          <div class="p-5 rounded-card bg-mist space-y-2.5">
+            <p class="text-xs font-bold uppercase tracking-wider text-ink/55">Not sure where to start?</p>
+            <p class="font-bold text-lg leading-snug">Try all 6 scents at home for 450 EGP</p>
+            <p class="text-xs text-ink/65">Get the full 450 EGP credited back as a voucher toward your favorite 100 ML bottle.</p>
+            <a href="product.html?id=tester-kit" class="mt-1 inline-flex items-center justify-center h-10 px-5 rounded-full bg-ink text-white text-xs font-semibold">View Discovery Kit</a>
+          </div>
+        </aside>
+
+        <!-- Product Grid (2 cols on mobile, 3 cols on desktop — exact il-vanto layout) -->
+        <div class="lg:col-span-9">
+          <div id="active-chips" class="flex flex-wrap gap-2 mb-5 empty:hidden"></div>
+          <div id="col-grid" class="grid grid-cols-2 md:grid-cols-3 gap-x-4 sm:gap-x-5 gap-y-9"></div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Mobile Floating "Filter and sort" Pill (Exact il-vanto Mobile UX) -->
+  <button
+    onclick="toggleMobileFilters(true)"
+    class="lg:hidden fixed bottom-5 left-1/2 -translate-x-1/2 z-30 h-12 px-6 rounded-full bg-obsidian text-white font-semibold text-sm shadow-xl flex items-center gap-2"
+  >
+    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 6h16M7 12h10M10 18h4"/></svg>
+    <span>Filter and sort</span>
+  </button>
+
+  <!-- Mobile Filter Sheet -->
+  <div id="mobile-filter-sheet" class="hidden fixed inset-0 z-50 bg-black/50 flex items-end lg:hidden">
+    <div class="bg-white w-full rounded-t-2xl p-6 space-y-5 max-h-[82vh] overflow-y-auto">
+      <div class="flex items-center justify-between border-b border-black/10 pb-3">
+        <span class="font-bold text-lg">Filter and sort</span>
+        <button onclick="toggleMobileFilters(false)" class="text-sm font-semibold">Done</button>
+      </div>
+      <div>
+        <p class="font-bold text-sm mb-2">Target gender</p>
+        <div class="flex flex-wrap gap-2" id="mob-gender-btns">
+          <button onclick="setGender('all')" class="px-4 py-2 rounded-full border border-black/15 text-sm font-semibold">All</button>
+          <button onclick="setGender('him')" class="px-4 py-2 rounded-full border border-black/15 text-sm font-semibold">For Him</button>
+          <button onclick="setGender('her')" class="px-4 py-2 rounded-full border border-black/15 text-sm font-semibold">For Her</button>
+          <button onclick="setGender('unisex')" class="px-4 py-2 rounded-full border border-black/15 text-sm font-semibold">Unisex</button>
+        </div>
+      </div>
+      <div>
+        <p class="font-bold text-sm mb-2">Scent family</p>
+        <div class="flex flex-wrap gap-2" id="mob-family-pills"></div>
+      </div>
+      <button onclick="toggleMobileFilters(false)" class="w-full h-12 rounded-full bg-ink text-white font-semibold">Show results</button>
+    </div>
+  </div>
+
+  <div id="site-footer"></div>
+
+  <script>
+    const params = new URLSearchParams(location.search);
+    const initGender = params.get('g') || 'all';
+    const initTag = params.get('tag') || 'all';
+    const initFamilies = params.get('f') ? params.get('f').split(',') : [];
+
+    let selectedFamilies = new Set(initFamilies);
+    const ALL_FAMILIES = ['WOODY', 'FRESH', 'AMBER', 'FRUITY', 'FLORAL', 'GOURMAND', 'BUNDLE', 'SAMPLER'];
+
+    const activeNavKey = initTag !== 'all' ? initTag : (initGender !== 'all' ? initGender : '');
+    renderChrome({ transparent: false, active: activeNavKey });
+
+    // Pre-select radios from URL query
+    const gRadio = document.querySelector(`input[name="gfilter"][value="${initGender}"]`);
+    if (gRadio) gRadio.checked = true;
+    const tRadio = document.querySelector(`input[name="tfilter"][value="${initTag}"]`);
+    if (tRadio) tRadio.checked = true;
+
+    function renderFamilyPills() {
+      const html = ALL_FAMILIES.map(f => {
+        const on = selectedFamilies.has(f);
+        return `<button onclick="toggleFamily('${f}')" class="px-3 py-1.5 rounded-full text-xs font-bold tracking-wider border transition ${on ? 'bg-ink text-white border-ink' : 'bg-white text-ink/75 border-black/15 hover:border-ink'}">${f}</button>`;
+      }).join('');
+      document.getElementById('family-pills').innerHTML = html;
+      document.getElementById('mob-family-pills').innerHTML = html;
+    }
+
+    function toggleFamily(f) {
+      if (selectedFamilies.has(f)) selectedFamilies.delete(f);
+      else selectedFamilies.add(f);
+      renderFamilyPills();
+      applyFilters();
+    }
+
+    function setGender(g) {
+      const r = document.querySelector(`input[name="gfilter"][value="${g}"]`);
+      if (r) r.checked = true;
+      applyFilters();
+    }
+
+    function resetFilters() {
+      document.querySelector('input[name="gfilter"][value="all"]').checked = true;
+      document.querySelector('input[name="tfilter"][value="all"]').checked = true;
+      document.getElementById('col-search').value = '';
+      selectedFamilies.clear();
+      renderFamilyPills();
+      applyFilters();
+    }
+
+    function toggleMobileFilters(open) {
+      document.getElementById('mobile-filter-sheet').classList.toggle('hidden', !open);
+    }
+
+    function applyFilters() {
+      const g = document.querySelector('input[name="gfilter"]:checked').value;
+      const t = document.querySelector('input[name="tfilter"]:checked').value;
+      const q = document.getElementById('col-search').value.trim().toLowerCase();
+      const sort = document.getElementById('col-sort').value;
+
+      const titleMap = {
+        him: 'For Him',
+        her: 'For Her',
+        unisex: 'Unisex Scents',
+        bestseller: 'Bestsellers',
+        new: 'New Drops'
+      };
+      const heading = t !== 'all' ? titleMap[t] : (g !== 'all' ? titleMap[g] : 'All Perfumes');
+      document.getElementById('col-title').textContent = heading;
+      document.getElementById('col-breadcrumb').textContent = heading;
+
+      let list = PRODUCTS.filter(p => {
+        if (g !== 'all') {
+          if (g === 'him' && p.gender !== 'him' && p.gender !== 'unisex') return false;
+          if (g === 'her' && p.gender !== 'her' && p.gender !== 'unisex') return false;
+          if (g === 'unisex' && p.gender !== 'unisex') return false;
+        }
+        if (t !== 'all' && !(p.tags || []).includes(t)) return false;
+        if (selectedFamilies.size > 0 && !selectedFamilies.has(p.family)) return false;
+        if (q && !(p.name + ' ' + p.inspired + ' ' + (p.aliases || []).join(' ')).toLowerCase().includes(q)) return false;
+        return true;
+      });
+
+      if (sort === 'price-asc') list.sort((a, b) => a.price - b.price);
+      if (sort === 'price-desc') list.sort((a, b) => b.price - a.price);
+      if (sort === 'reviews') list.sort((a, b) => b.reviews - a.reviews);
+
+      document.getElementById('col-count').textContent = `(${list.length} product${list.length === 1 ? '' : 's'})`;
+
+      const grid = document.getElementById('col-grid');
+      grid.innerHTML = list.length
+        ? list.map(p => productCard(p)).join('')
+        : `<div class="col-span-full py-16 text-center space-y-3">
+             <p class="text-xl font-bold">No perfumes match those filters</p>
+             <p class="text-ink/60 text-sm">Try clearing a filter or searching another designer perfume name.</p>
+             <button onclick="resetFilters()" class="h-11 px-6 rounded-full bg-ink text-white text-sm font-semibold">Show all perfumes</button>
+           </div>`;
+    }
+
+    renderFamilyPills();
+    applyFilters();
+  </script>
+</body>
+</html>

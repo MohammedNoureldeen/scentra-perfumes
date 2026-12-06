@@ -1,0 +1,854 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Product — SCENTRA</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="assets/store.js?v=6"></script>
+  <link rel="stylesheet" href="assets/store.css?v=6">
+</head>
+<body>
+  <header id="site-header" class="contents"></header>
+
+  <main>
+    <!-- Breadcrumb -->
+    <div class="max-w-[1260px] mx-auto px-5 lg:px-10 pt-6 pb-2 text-xs text-ink/55">
+      <a href="index.html" class="hover:text-ink">Home</a>
+      <span class="mx-1.5">/</span>
+      <a href="collection.html" class="hover:text-ink">Perfumes</a>
+      <span class="mx-1.5">/</span>
+      <span id="pdp-crumb" class="text-ink font-medium">Bottled Noir</span>
+    </div>
+
+    <!-- Top 2-Column PDP Split (55% Gallery / 45% Buy-Box — Exact il-vanto Structure) -->
+    <section class="max-w-[1260px] mx-auto px-5 lg:px-10 py-6 lg:py-10">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-start">
+
+        <!-- Left 7 Cols (~58%): 1:1 Rounded Gallery + Olfactory Pyramid Slide + Bottom Thumbnails -->
+        <div class="lg:col-span-7 lg:sticky lg:top-28">
+          <div class="relative aspect-square rounded-card overflow-hidden bg-card" id="gallery-stage">
+            <!-- Populated dynamically (photo or olfactory pyramid card) -->
+          </div>
+
+          <!-- Thumbnail Strip Below Main Media -->
+          <div id="gallery-thumbs" class="flex gap-3 mt-3.5 overflow-x-auto no-scrollbar pb-1"></div>
+        </div>
+
+        <!-- Right 5 Cols (~42%): Title, Price, Judge.me Snippet, Variants/Bundle Dropdowns, Pill Add-to-Cart, Notes -->
+        <div class="lg:col-span-5 space-y-5">
+          <div>
+            <a id="pdp-vendor" href="collection.html" class="text-sm text-ink/60 hover:text-ink underline underline-offset-4">
+              Inspired by Boss Bottled — Hugo Boss
+            </a>
+            <h1 id="pdp-title" class="text-[26px] sm:text-[32px] leading-tight mt-1">Bottled Noir — 100 ML</h1>
+
+            <div class="flex flex-wrap items-center justify-between gap-3 mt-3">
+              <div class="flex items-center gap-2.5" id="pdp-price-row"></div>
+              <a href="#pdp-reviews" class="flex items-center gap-1.5 text-sm font-semibold">
+                <span class="text-star tracking-[1px]">★★★★★</span>
+                <span id="pdp-rating-num">4.9</span>
+                <span id="pdp-review-count" class="text-ink/50 font-normal">(612)</span>
+              </a>
+            </div>
+          </div>
+
+          <hr class="border-black/10" />
+
+          <!-- Scannable 2-Line Dupe & Concentration Summary -->
+          <div id="pdp-meta-lines" class="text-[15px] space-y-1.5 leading-relaxed"></div>
+
+          <!-- Embedded Judge.me-Style Customer Review Snippet Card Inside Buy-Box -->
+          <div class="rounded-card border border-black/10 bg-white p-4 shadow-[0_2px_12px_rgba(0,0,0,0.04)] flex items-start gap-3.5">
+            <img id="snip-img" src="assets/scentra-bottled-noir.jpg" alt="" class="w-14 h-14 rounded-lg object-cover shrink-0 bg-card" />
+            <div class="flex-1 min-w-0">
+              <div class="flex items-center justify-between gap-2">
+                <span class="text-[#108474] text-xs tracking-[1px]">★★★★★</span>
+                <div class="flex items-center gap-1">
+                  <button onclick="cycleSnippet(-1)" class="w-6 h-6 rounded-full hover:bg-mist flex items-center justify-center text-xs" aria-label="Previous review">‹</button>
+                  <button onclick="cycleSnippet(1)" class="w-6 h-6 rounded-full hover:bg-mist flex items-center justify-center text-xs" aria-label="Next review">›</button>
+                </div>
+              </div>
+              <p id="snip-text" class="text-xs sm:text-[13px] text-ink/80 mt-1 line-clamp-2 leading-snug" dir="auto"></p>
+              <p id="snip-author" class="text-[11px] font-semibold text-ink/55 mt-1"></p>
+            </div>
+          </div>
+
+          <!-- Dynamic Variant / Bundle Controls -->
+          <div id="pdp-variant-area" class="space-y-4"></div>
+
+          <!-- Quantity Pill Stepper + Full-Width 60px Black Pill Add to Cart -->
+          <div class="space-y-3 pt-1" id="main-atc-anchor">
+            <div class="flex items-center gap-3">
+              <div class="inline-flex items-center justify-between h-[52px] w-[142px] rounded-full border border-black/20 px-4">
+                <button onclick="stepQty(-1)" class="text-xl font-medium w-7 h-7 flex items-center justify-center" aria-label="Decrease quantity">−</button>
+                <span id="pdp-qty" class="font-bold text-base">1</span>
+                <button onclick="stepQty(1)" class="text-xl font-medium w-7 h-7 flex items-center justify-center" aria-label="Increase quantity">+</button>
+              </div>
+              <span class="text-xs text-proof font-semibold">● In stock · Ships within 24h</span>
+            </div>
+
+            <button
+              onclick="handlePDPAdd()"
+              id="pdp-atc-btn"
+              class="w-full h-[60px] rounded-full bg-ink hover:bg-black text-white font-bold text-base tracking-wide transition flex items-center justify-center gap-2"
+            >
+              <span>Add to cart</span>
+              <span>·</span>
+              <span id="pdp-atc-price">950 EGP</span>
+            </button>
+
+            <p class="text-xs text-center text-ink/60">
+              Cash on delivery across Egypt · Free 2 ML tester taped outside the sealed box
+            </p>
+          </div>
+
+          <!-- Open Scannable Fragrance Notes & Performance Meters -->
+          <div id="pdp-notes-prose" class="pt-3 space-y-4"></div>
+
+          <!-- Collapsible Details Accordions -->
+          <div class="border-t border-black/10 divide-y divide-black/10">
+            <details open class="py-4">
+              <summary class="flex items-center justify-between font-bold text-[15px]">
+                <span>Description</span>
+                <span class="chev transition">▾</span>
+              </summary>
+              <p id="pdp-desc" class="pt-3 text-sm text-ink/75 leading-relaxed"></p>
+            </details>
+
+            <details class="py-4">
+              <summary class="flex items-center justify-between font-bold text-[15px]">
+                <span>Try-the-Tester 14-Day Guarantee</span>
+                <span class="chev transition">▾</span>
+              </summary>
+              <p class="pt-3 text-sm text-ink/75 leading-relaxed">
+                Every 50 ML and 100 ML bottle arrives with a complimentary 2 ML sample spray outside the sealed box. Wear the 2 ML tester on your skin for a full day — if it’s not for you, return the unopened bottle within 14 days for a full refund or instant exchange.
+              </p>
+            </details>
+
+            <details class="py-4">
+              <summary class="flex items-center justify-between font-bold text-[15px]">
+                <span>Shipping &amp; Cash on Delivery</span>
+                <span class="chev transition">▾</span>
+              </summary>
+              <p class="pt-3 text-sm text-ink/75 leading-relaxed">
+                Cairo &amp; Giza: 24–48 hours. Alexandria &amp; Delta: 48–72 hours. Upper Egypt &amp; Red Sea: 3–4 days. Pay cash on delivery, Visa/Mastercard, InstaPay, or split in 4 with valU. Free shipping on orders over 2,000 EGP.
+              </p>
+            </details>
+
+            <details class="py-4">
+              <summary class="flex items-center justify-between font-bold text-[15px]">
+                <span>Full Ingredients (INCI)</span>
+                <span class="chev transition">▾</span>
+              </summary>
+              <p class="pt-3 text-xs text-ink/60 leading-relaxed font-mono">
+                Alcohol Denat. (Organic Sugar Cane), Parfum (Grasse Fine Fragrance Extrait 30%), Aqua, Coumarin, Linalool, Limonene, Eugenol, Citronellol, Geraniol, Benzyl Benzoate. IFRA 51st Amendment compliant · Cruelty-free.
+              </p>
+            </details>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Full-Width Interactive SCENTRA Olfactory Studio (Perfumes Only) -->
+    <section id="olfactory-studio" class="hidden bg-mist/90 border-y border-black/5 py-12 lg:py-20"></section>
+
+    <!-- Mid-Page Bundle Banner (Exact il-vanto PDP Cross-Sell Section) -->
+    <section class="relative h-[420px] sm:h-[500px] overflow-hidden my-10">
+      <img src="assets/scentra-studio-hero.jpg" alt="Build Your SCENTRA Box" class="absolute inset-0 w-full h-full object-cover">
+      <div class="absolute inset-0 bg-gradient-to-t from-black/75 via-black/25 to-transparent"></div>
+      <div class="relative h-full max-w-[1600px] mx-auto px-5 lg:px-10 flex flex-col justify-end pb-12 sm:pb-16">
+        <p class="text-white/85 text-xs sm:text-sm font-bold uppercase tracking-[0.2em]">3 × 100 ML · SAVE 600 EGP + FREE SHIPPING</p>
+        <h2 class="text-white text-3xl sm:text-5xl leading-tight mt-2 max-w-xl">Why stop at one? Build your 3-scent box.</h2>
+        <a href="product.html?id=scentra-box" class="mt-6 h-12 px-8 rounded-full bg-white text-ink font-semibold text-sm inline-flex items-center self-start hover:bg-frosted transition">Customize your box</a>
+      </div>
+    </section>
+
+    <!-- "You Might Love" 4-Column Related Grid -->
+    <section class="max-w-[1600px] mx-auto px-5 lg:px-10 py-14">
+      <div class="mb-8">
+        <p class="text-sm text-ink/55 font-medium">Recommended based on customer feedback</p>
+        <h2 class="text-3xl lg:text-[38px]">You Might Love</h2>
+      </div>
+      <div id="related-grid" class="grid grid-cols-2 lg:grid-cols-4 gap-x-4 sm:gap-x-5 gap-y-9"></div>
+    </section>
+
+    <!-- Full Judge.me-Style Customer Reviews Section -->
+    <section id="pdp-reviews" class="bg-mist py-16">
+      <div class="max-w-[1100px] mx-auto px-5 lg:px-10">
+        <div class="bg-white rounded-card p-6 sm:p-10 space-y-8">
+          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 border-b border-black/10 pb-6">
+            <div>
+              <h2 class="text-2xl sm:text-3xl">Customer Reviews</h2>
+              <div class="flex items-center gap-2 mt-2">
+                <span class="text-[#108474] text-lg tracking-[1px]">★★★★★</span>
+                <span class="font-bold">4.9 out of 5</span>
+                <span class="text-sm text-ink/55">· Based on verified orders across Egypt</span>
+              </div>
+            </div>
+            <button onclick="document.getElementById('review-form').classList.toggle('hidden')" class="h-11 px-6 rounded-full border border-ink font-semibold text-sm hover:bg-ink hover:text-white transition self-start">
+              Write a review
+            </button>
+          </div>
+
+          <!-- Optional Write-a-Review Form -->
+          <form id="review-form" class="hidden bg-mist rounded-card p-5 space-y-3" onsubmit="submitReview(event)">
+            <p class="font-bold text-sm">Share your wear-test experience</p>
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+              <input id="rev-name" required placeholder="Your name" class="h-11 px-4 rounded-lg border border-black/15 bg-white text-sm" />
+              <input id="rev-city" required placeholder="City (e.g. New Cairo)" class="h-11 px-4 rounded-lg border border-black/15 bg-white text-sm" />
+            </div>
+            <textarea id="rev-body" required rows="3" placeholder="How close is it to the designer scent, and how long did it last?" class="w-full p-4 rounded-lg border border-black/15 bg-white text-sm"></textarea>
+            <button class="h-11 px-6 rounded-full bg-ink text-white text-sm font-semibold">Submit review</button>
+          </form>
+
+          <!-- Customer Photo Strip -->
+          <div>
+            <p class="text-xs font-bold uppercase tracking-wider text-ink/50 mb-3">Customer photos</p>
+            <div class="flex gap-2.5 overflow-x-auto no-scrollbar">
+              <img src="assets/scentra-bottled-noir.jpg" class="w-20 h-20 rounded-lg object-cover shrink-0" alt="">
+              <img src="assets/life-hand.jpg" class="w-20 h-20 rounded-lg object-cover shrink-0" alt="">
+              <img src="assets/life-shelf.jpg" class="w-20 h-20 rounded-lg object-cover shrink-0" alt="">
+              <img src="assets/scentra-studio-hero.jpg" class="w-20 h-20 rounded-lg object-cover shrink-0" alt="">
+            </div>
+          </div>
+
+          <!-- Reviews List -->
+          <div id="full-reviews-list" class="divide-y divide-black/10"></div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Floating Bottom-Right Sticky Quick-Buy Card on Scroll (Exact il-vanto Yellow Pill CTA) -->
+  <div
+    id="sticky-quick-buy"
+    class="fixed bottom-4 inset-x-4 sm:left-auto sm:right-6 sm:w-[410px] z-30 bg-white border border-black/10 rounded-2xl p-3.5 shadow-2xl flex items-center justify-between gap-3 translate-y-28 opacity-0 pointer-events-none transition-all duration-300"
+  >
+    <div class="flex items-center gap-3 min-w-0">
+      <img id="sticky-img" src="assets/p-bottled-noir.jpg" alt="" class="w-12 h-12 rounded-lg object-cover bg-card shrink-0" />
+      <div class="min-w-0">
+        <p id="sticky-name" class="font-bold text-sm truncate">Bottled Noir</p>
+        <p id="sticky-price" class="text-xs text-ink/65 font-semibold">950 EGP</p>
+      </div>
+    </div>
+    <button
+      onclick="handlePDPAdd()"
+      class="h-11 px-5 rounded-full bg-[#f0c417] hover:brightness-95 text-ink font-bold text-sm shrink-0 transition"
+    >
+      Add to cart
+    </button>
+  </div>
+
+  <!-- Lightbox Modal for Zoom -->
+  <div id="zoom-modal" class="hidden fixed inset-0 z-50 bg-black/85 flex items-center justify-center p-4" onclick="this.classList.add('hidden')"></div>
+
+  <div id="site-footer"></div>
+
+  <script>
+    const pid = new URLSearchParams(location.search).get('id') || 'bottled-noir';
+    const product = getProduct(pid) || PRODUCTS[0];
+
+    renderChrome({ transparent: false, active: product.id === 'scentra-box' ? 'box' : '' });
+    document.title = `${product.name} — SCENTRA`;
+
+    let selectedSize = '100';
+    let qty = 1;
+    let activeSlide = 0;
+    let snippetIdx = Math.max(0, REVIEWS.findIndex(r => r.product === product.id));
+    let boxChoices = ['bottled-noir', 'mineral-sauvage', 'crimson-540'];
+
+    // Build slides: product photos + visual olfactory pyramid slide for perfumes
+    const slides = (product.gallery || [product.img]).map(src => ({ kind: 'img', src }));
+    if (product.type === 'perfume') {
+      slides.splice(1, 0, { kind: 'pyramid' });
+    }
+
+    function renderGallery() {
+      const stage = document.getElementById('gallery-stage');
+      const s = slides[activeSlide];
+      if (s.kind === 'img') {
+        stage.innerHTML = `
+          <img src="${s.src}" alt="${product.name}" class="w-full h-full object-cover" />
+          ${familyPill(product.family)}
+          <button onclick="openZoom('${s.src}')" class="absolute bottom-4 right-4 w-10 h-10 rounded-full bg-white/90 hover:bg-white shadow flex items-center justify-center text-ink" aria-label="Zoom image">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5M11 8v6M8 11h6"/></svg>
+          </button>`;
+      } else {
+        const topArr = parseNotes(product.top);
+        const heartArr = parseNotes(product.heart);
+        const baseArr = parseNotes(product.base);
+        const tierImgs = (arr) => arr.slice(0, 3).map((n) => `<img src="${lookupIngredient(n).img}" alt="${n}" class="w-9 h-9 sm:w-11 sm:h-11 rounded-lg object-cover border border-white/30 bg-card shrink-0" />`).join('');
+        const miniAccords = (product.accords || []).slice(0, 4);
+
+        stage.innerHTML = `
+          <div class="w-full h-full bg-obsidian text-white p-5 sm:p-10 flex flex-col justify-between overflow-hidden">
+            <div class="flex items-center justify-between gap-2">
+              <span class="wordmark text-xs sm:text-base">SCENTRA</span>
+              <span class="text-[10px] sm:text-xs uppercase tracking-[0.18em] text-concrete">Olfactory Pyramid</span>
+            </div>
+
+            <!-- Tapered 3-Tier Visual Pyramid with Real Ingredient Photography -->
+            <div class="my-auto space-y-2.5 sm:space-y-3.5 flex flex-col items-center w-full">
+              <div class="w-full sm:w-[78%] rounded-xl border border-white/20 bg-white/[0.06] px-3.5 sm:px-4 py-2.5 sm:py-3 flex items-center gap-3">
+                <div class="flex -space-x-2 shrink-0">${tierImgs(topArr)}</div>
+                <div class="min-w-0">
+                  <p class="text-[10px] uppercase tracking-[0.16em] text-[#E6C29F] font-bold">Top · 0–15 min</p>
+                  <p class="text-xs sm:text-base font-bold leading-snug text-white truncate">${product.top}</p>
+                </div>
+              </div>
+
+              <div class="w-full sm:w-[89%] rounded-xl border border-white/20 bg-white/[0.06] px-3.5 sm:px-4 py-2.5 sm:py-3 flex items-center gap-3">
+                <div class="flex -space-x-2 shrink-0">${tierImgs(heartArr)}</div>
+                <div class="min-w-0">
+                  <p class="text-[10px] uppercase tracking-[0.16em] text-[#F2B8B8] font-bold">Heart · Hours 1–4</p>
+                  <p class="text-xs sm:text-base font-bold leading-snug text-white truncate">${product.heart}</p>
+                </div>
+              </div>
+
+              <div class="w-full rounded-xl border border-white/25 bg-white/[0.09] px-3.5 sm:px-4 py-2.5 sm:py-3 flex items-center gap-3">
+                <div class="flex -space-x-2 shrink-0">${tierImgs(baseArr)}</div>
+                <div class="min-w-0">
+                  <p class="text-[10px] uppercase tracking-[0.16em] text-concrete font-bold">Base · 12+ Hr Dry-Down</p>
+                  <p class="text-xs sm:text-base font-bold leading-snug text-white truncate">${product.base}</p>
+                </div>
+              </div>
+            </div>
+
+            <!-- Mini Main Accords Strip -->
+            <div class="space-y-1.5 pt-2 border-t border-white/10">
+              <div class="flex flex-wrap gap-1.5">
+                ${miniAccords.map(a => `<span class="text-[10px] sm:text-[11px] font-semibold px-2.5 py-0.5 rounded-full bg-white/10 text-frosted">${a.label} · ${a.pct}%</span>`).join('')}
+              </div>
+              <p class="text-[10px] sm:text-xs text-concrete truncate">Inspired by ${product.inspired} · 30% Extrait</p>
+            </div>
+          </div>`;
+      }
+
+      document.getElementById('gallery-thumbs').innerHTML = slides.map((sl, idx) => `
+        <button onclick="activeSlide=${idx};renderGallery()" class="w-20 h-20 rounded-lg overflow-hidden shrink-0 border-2 transition ${idx === activeSlide ? 'border-ink' : 'border-transparent opacity-70 hover:opacity-100'}">
+          ${sl.kind === 'img'
+            ? `<img src="${sl.src}" class="w-full h-full object-cover bg-card" alt="">`
+            : `<div class="w-full h-full bg-obsidian text-white flex flex-col items-center justify-center text-[10px] font-bold tracking-wider uppercase p-1 text-center"><span>Notes</span><span class="text-concrete font-normal">Pyramid</span></div>`}
+        </button>`).join('');
+    }
+
+    function openZoom(src) {
+      const m = document.getElementById('zoom-modal');
+      m.innerHTML = `<img src="${src}" alt="${product.name}" class="max-w-full max-h-[90vh] rounded-card object-contain" />`;
+      m.classList.remove('hidden');
+    }
+
+    function currentUnitPrice() {
+      if (product.type !== 'perfume') return product.price;
+      if (selectedSize === '50') return sizePrice(product, '50');
+      if (selectedSize === '5') return 140;
+      return product.price;
+    }
+
+    function renderBuyBox() {
+      document.getElementById('pdp-crumb').textContent = product.name;
+      document.getElementById('pdp-vendor').textContent = product.type === 'perfume' ? `Inspired by ${product.inspired}` : product.inspired;
+
+      const sizeSuffix = product.type === 'perfume' ? ` — ${selectedSize} ML` : '';
+      document.getElementById('pdp-title').textContent = product.name + sizeSuffix;
+      document.getElementById('pdp-rating-num').textContent = product.rating;
+      document.getElementById('pdp-review-count').textContent = `(${product.reviews})`;
+      document.getElementById('pdp-desc').textContent = product.desc;
+
+      const unit = currentUnitPrice();
+      const priceRow = document.getElementById('pdp-price-row');
+      if (product.compare) {
+        priceRow.innerHTML = `
+          <span class="text-2xl font-bold text-sale">${fmt(unit)}</span>
+          <span class="text-base text-ink/45 line-through">${fmt(product.compare)}</span>
+          <span class="bg-sale text-white text-xs font-bold px-2.5 py-1 rounded-full">Save ${fmt(product.compare - unit)}</span>`;
+      } else if (product.retail && selectedSize === '100') {
+        priceRow.innerHTML = `
+          <span class="text-2xl font-bold">${fmt(unit)}</span>
+          <span class="text-xs font-semibold bg-mist text-ink/70 px-2.5 py-1 rounded-full">Designer retail ~${fmt(product.retail)}</span>`;
+      } else {
+        priceRow.innerHTML = `<span class="text-2xl font-bold">${fmt(unit)}</span>`;
+      }
+
+      document.getElementById('pdp-meta-lines').innerHTML = product.type === 'perfume'
+        ? `<p><span class="text-ink/55">This perfume is:</span> <b>${product.character}</b></p>
+           <p><span class="text-ink/55">Inspired by:</span> <b>${product.inspired}</b> · 30% Extrait oil</p>
+           <p><span class="text-ink/55">Bottle &amp; Box Cover:</span> <b>${product.coverTone}</b> (${product.coverArt}) + Rigid Collector Box</p>`
+        : `<p><span class="text-ink/55">Profile:</span> <b>${product.character}</b></p>`;
+
+      // Variant / Bundle UI
+      const vArea = document.getElementById('pdp-variant-area');
+      if (product.type === 'perfume') {
+        const opts = [
+          ['100', '100 ML', fmt(product.price), 'Most popular'],
+          ['50', '50 ML', fmt(sizePrice(product, '50')), 'Everyday size'],
+          ['5', '5 ML Tester', fmt(140), 'Pocket spray'],
+        ];
+        vArea.innerHTML = `
+          <div>
+            <div class="flex justify-between text-sm mb-2"><span class="font-bold">Size</span><a href="product.html?id=scentra-box" class="text-xs font-semibold underline text-ink/65 hover:text-ink">Or pick 3 × 100 ML for 2,450 EGP →</a></div>
+            <div class="grid grid-cols-3 gap-2.5">
+              ${opts.map(([val, label, pr, sub]) => `
+                <button onclick="selectedSize='${val}';renderBuyBox()" class="p-3 rounded-card border text-left transition ${selectedSize === val ? 'border-2 border-ink bg-mist' : 'border-black/15 hover:border-ink'}">
+                  <span class="font-bold text-sm block">${label}</span>
+                  <span class="text-xs font-semibold text-ink/75 block mt-0.5">${pr}</span>
+                  <span class="text-[11px] text-ink/45 block mt-0.5">${sub}</span>
+                </button>`).join('')}
+            </div>
+          </div>`;
+      } else if (product.id === 'scentra-box') {
+        const allPerfumes = perfumes();
+        vArea.innerHTML = `
+          <div class="space-y-3 bg-mist p-4 rounded-card">
+            <div class="flex items-center justify-between">
+              <p class="font-bold text-sm">Pick any 3 of 18 scents (3 × 100 ML):</p>
+              <div class="flex -space-x-2">
+                ${boxChoices.map(cid => `<img src="${getProduct(cid).img}" class="w-9 h-9 rounded-full border-2 border-white object-cover bg-card" alt="">`).join('')}
+              </div>
+            </div>
+            ${[0, 1, 2].map(idx => `
+              <div>
+                <label class="text-xs font-semibold text-ink/65 block mb-1">${['1st', '2nd', '3rd'][idx]} Perfume (100 ML + Collector Box):</label>
+                <select onchange="boxChoices[${idx}]=this.value;renderBuyBox()" class="w-full py-2.5 pl-3.5 pr-9 rounded-lg border border-black/15 bg-white font-semibold text-sm focus:outline-none focus:border-ink">
+                  ${allPerfumes.map(pf => `<option value="${pf.id}" ${boxChoices[idx] === pf.id ? 'selected' : ''}>${pf.name} — (Inspired by ${pf.inspired.split(' — ')[0]})</option>`).join('')}
+                </select>
+              </div>`).join('')}
+          </div>`;
+      } else {
+        const allPerfumes = perfumes();
+        if (!window.kitPicks) window.kitPicks = ['bottled-noir', 'honeyed-elixir', 'crimson-540', 'azure-mirage', 'silk-delina', 'bourbon-althair'];
+        vArea.innerHTML = `
+          <div class="bg-mist p-4 rounded-card text-sm space-y-2.5">
+            <div class="flex justify-between items-center">
+              <p class="font-bold">Tap to pick any 6 × 5 ML sprays (${window.kitPicks.length}/6):</p>
+              <span class="text-xs font-semibold text-proof">+450 EGP Voucher</span>
+            </div>
+            <div class="flex flex-wrap gap-1.5">
+              ${allPerfumes.map(pf => {
+                const on = window.kitPicks.includes(pf.id);
+                return `<button onclick="toggleKitPick('${pf.id}')" class="px-2.5 py-1 rounded-full text-xs font-semibold border transition ${on ? 'bg-ink text-white border-ink' : 'bg-white text-ink/70 border-black/15 hover:border-ink'}">${on ? '✓ ' : ''}${pf.name}</button>`;
+              }).join('')}
+            </div>
+          </div>`;
+      }
+
+      // Compact Buy-Box Scent Profile Snapshot + Jump Link to Full Olfactory Studio
+      const notesEl = document.getElementById('pdp-notes-prose');
+      if (product.type === 'perfume') {
+        const heroes = new Set((product.heroNotes || []).map(h => h.toLowerCase()));
+        const boldHeroes = (str) => parseNotes(str).map(n => heroes.has(n.toLowerCase()) ? `<b class="text-ink">${n}</b>` : n).join(', ');
+        const topAccords = (product.accords || []).slice(0, 4);
+        const bestSeason = Object.entries(product.seasons || { autumn: 90 }).sort((a, b) => b[1] - a[1])[0][0];
+        const bestTime = (product.time?.night || 0) >= (product.time?.day || 0) ? 'Evening & Night' : 'Daytime & Office';
+
+        notesEl.innerHTML = `
+          <div class="bg-mist rounded-card p-5 space-y-4 text-sm border border-black/5">
+            <div class="flex items-center justify-between gap-2">
+              <span class="font-bold text-xs uppercase tracking-[0.16em] text-ink/65">Scent Profile</span>
+              <a href="#olfactory-studio" class="text-xs font-bold text-ink underline underline-offset-4 hover:opacity-70">Full interactive notes ↓</a>
+            </div>
+
+            <!-- Weighted Main Accords Snapshot -->
+            <div class="space-y-2">
+              ${topAccords.map(a => `
+                <div class="grid grid-cols-[105px_1fr_34px] items-center gap-2.5 text-xs">
+                  <span class="font-semibold text-ink/85 truncate">${a.label}</span>
+                  <div class="h-2 bg-black/10 rounded-full overflow-hidden">
+                    <div class="h-full rounded-full accord-fill" style="width:${a.pct}%;background:${a.color}"></div>
+                  </div>
+                  <span class="text-[11px] font-semibold text-ink/55 text-right">${a.pct}%</span>
+                </div>`).join('')}
+            </div>
+
+            <!-- Compact Colored-Dot 3-Row Note Preview -->
+            <div class="space-y-1.5 pt-2 border-t border-black/10 text-[13px]">
+              <p class="flex items-baseline gap-2"><span class="w-2 h-2 rounded-full bg-[#9C6B43] shrink-0 translate-y-[-1px]"></span><span><span class="text-[11px] font-bold uppercase tracking-wider text-[#9C6B43] mr-1.5">Top</span><span class="text-ink/80">${boldHeroes(product.top)}</span></span></p>
+              <p class="flex items-baseline gap-2"><span class="w-2 h-2 rounded-full bg-[#7C2D2D] shrink-0 translate-y-[-1px]"></span><span><span class="text-[11px] font-bold uppercase tracking-wider text-[#7C2D2D] mr-1.5">Heart</span><span class="text-ink/80">${boldHeroes(product.heart)}</span></span></p>
+              <p class="flex items-baseline gap-2"><span class="w-2 h-2 rounded-full bg-obsidian shrink-0 translate-y-[-1px]"></span><span><span class="text-[11px] font-bold uppercase tracking-wider text-ink mr-1.5">Base</span><span class="text-ink/80">${boldHeroes(product.base)}</span></span></p>
+            </div>
+
+            <!-- Quick Performance & Wearability Pills -->
+            <div class="flex flex-wrap gap-1.5 pt-1 text-[11px] font-semibold">
+              <span class="px-2.5 py-1 rounded-full bg-white border border-black/10">⏱ 12–16h Hold</span>
+              <span class="px-2.5 py-1 rounded-full bg-white border border-black/10">〰 ${product.sillage >= 90 ? 'Strong Projection' : 'Balanced Aura'}</span>
+              <span class="px-2.5 py-1 rounded-full bg-white border border-black/10 capitalize">🍂 Best: ${bestSeason}</span>
+              <span class="px-2.5 py-1 rounded-full bg-white border border-black/10">🌗 ${bestTime}</span>
+            </div>
+          </div>`;
+      } else {
+        notesEl.innerHTML = '';
+      }
+
+      syncTotals();
+    }
+
+    /* ---------------- Full-Width Interactive Olfactory Studio ---------------- */
+    let activeStage = 'all';
+    let selectedNote = null;
+
+    function initSelectedNote() {
+      if (product.type !== 'perfume') return;
+      const hero = (product.heroNotes && product.heroNotes[0]) || parseNotes(product.top)[0];
+      const tiers = [
+        { key: 'top', list: parseNotes(product.top) },
+        { key: 'heart', list: parseNotes(product.heart) },
+        { key: 'base', list: parseNotes(product.base) },
+      ];
+      let foundTier = 'top';
+      for (const t of tiers) {
+        if (t.list.some(n => n.toLowerCase() === hero.toLowerCase())) {
+          foundTier = t.key;
+          break;
+        }
+      }
+      selectedNote = { tier: foundTier, name: hero };
+    }
+
+    function setEvolutionStage(stage) {
+      activeStage = stage;
+      renderOlfactoryStudio();
+    }
+
+    function selectIngredient(tier, noteName) {
+      selectedNote = { tier, name: noteName };
+      renderOlfactoryStudio();
+    }
+
+    function renderOlfactoryStudio() {
+      const root = document.getElementById('olfactory-studio');
+      if (product.type !== 'perfume') {
+        root.classList.add('hidden');
+        root.innerHTML = '';
+        return;
+      }
+      root.classList.remove('hidden');
+      if (!selectedNote) initSelectedNote();
+
+      const heroes = new Set((product.heroNotes || []).map(h => h.toLowerCase()));
+      const tierMeta = [
+        { key: 'top', title: 'Top Notes', tag: 'The fresh first impression · 0–15 min', role: '0–15 min', dot: '#9C6B43', accent: '#9C6B43' },
+        { key: 'heart', title: 'Heart Notes', tag: 'The soul of the scent · 1–4 hrs', role: 'Core Body', dot: '#7C2D2D', accent: '#7C2D2D' },
+        { key: 'base', title: 'Base Notes', tag: 'The lasting foundation · 4–14+ hrs', role: 'Fixative', dot: '#111213', accent: '#111213' },
+      ];
+
+      const stageTabs = [
+        ['all', 'All Stages'],
+        ['top', '0–15 min · Top'],
+        ['heart', '1–4 hrs · Heart'],
+        ['base', '4–14+ hrs · Base'],
+      ];
+
+      const stageBannerText = activeStage === 'all'
+        ? `${product.stageCopy.top} ${product.stageCopy.base}`
+        : product.stageCopy[activeStage];
+
+      // Build Ingredient Cards for each Tier
+      const tiersHTML = tierMeta.map((tm) => {
+        const notes = parseNotes(product[tm.key]);
+        const isFocused = activeStage === 'all' || activeStage === tm.key;
+        const hideOnMobile = activeStage !== 'all' && activeStage !== tm.key ? 'hidden sm:block' : '';
+        const dimClass = isFocused ? 'opacity-100' : 'opacity-40';
+
+        return `
+          <div class="tier-panel space-y-3 ${dimClass} ${hideOnMobile}">
+            <div class="flex items-center gap-2.5">
+              <span class="w-2.5 h-2.5 rounded-full shrink-0" style="background:${tm.dot}"></span>
+              <span class="text-xs font-extrabold uppercase tracking-[0.14em]" style="color:${tm.dot}">${tm.title}</span>
+              <span class="text-xs italic text-ink/55 hidden sm:inline">— ${tm.tag}</span>
+              <span class="flex-1 h-px bg-black/10"></span>
+            </div>
+
+            <div class="grid grid-cols-2 sm:grid-cols-3 gap-3">
+              ${notes.map((noteName) => {
+                const info = lookupIngredient(noteName);
+                const tint = ingredientTileTint(info.cat);
+                const isHero = heroes.has(noteName.toLowerCase());
+                const isSel = selectedNote && selectedNote.name.toLowerCase() === noteName.toLowerCase() && selectedNote.tier === tm.key;
+                const safeArg = noteName.replace(/'/g, "\\'");
+
+                return `
+                  <button
+                    type="button"
+                    onclick="selectIngredient('${tm.key}', '${safeArg}')"
+                    class="note-card text-left bg-white p-2.5 sm:p-3 border ${isSel ? 'is-selected border-2 border-ink' : 'border-black/10 hover:border-black/30'} flex flex-col gap-2"
+                  >
+                    <div class="note-card-tile w-full aspect-[4/3] bg-card border-2" style="border-color:${isSel ? tm.accent : tm.accent + '2E'}">
+                      <img src="${info.img}" alt="${noteName}" class="note-photo w-full h-full object-cover" />
+                      <div class="note-card-shimmer"></div>
+                      ${isHero ? `<span class="absolute top-1.5 left-1.5 bg-obsidian/90 backdrop-blur text-white text-[9px] font-bold uppercase tracking-wider px-2 py-0.5 rounded-full shadow-sm">★ Hero</span>` : ''}
+                      <span class="absolute bottom-1.5 right-1.5 text-[9px] font-bold uppercase tracking-wider px-2 py-0.5 rounded-full bg-white/90 backdrop-blur text-ink shadow-sm">${tint.label}</span>
+                    </div>
+                    <div class="px-0.5">
+                      <p class="font-bold text-[13px] sm:text-sm leading-snug text-ink">${noteName}</p>
+                      <p class="text-[11px] text-ink/50 mt-0.5">${tm.role}</p>
+                    </div>
+                  </button>`;
+              }).join('')}
+            </div>
+          </div>`;
+      }).join('');
+
+      // Build Selected Ingredient Dossier Panel
+      const selInfo = lookupIngredient(selectedNote.name);
+      const selTint = ingredientTileTint(selInfo.cat);
+      const selTierObj = tierMeta.find(t => t.key === selectedNote.tier) || tierMeta[0];
+      const siblings = findPerfumesWithNote(selectedNote.name, product.id).slice(0, 4);
+
+      const dossierHTML = `
+        <div id="ingredient-dossier" class="bg-white rounded-card border-2 border-ink p-5 sm:p-6 shadow-sm flex flex-col sm:flex-row gap-5 items-start">
+          <div class="w-20 h-20 sm:w-24 sm:h-24 rounded-xl shrink-0 overflow-hidden border bg-card" style="border-color:${selTint.accent}44">
+            <img src="${selInfo.img}" alt="${selectedNote.name}" class="w-full h-full object-cover" />
+          </div>
+          <div class="flex-1 space-y-2 min-w-0">
+            <div class="flex flex-wrap items-center gap-2">
+              <span class="text-[10px] font-bold uppercase tracking-wider px-2.5 py-0.5 rounded-full text-white" style="background:${selTierObj.dot}">${selTierObj.title}</span>
+              <span class="text-[11px] font-semibold text-ink/60">${selInfo.origin}</span>
+            </div>
+            <h3 class="text-xl sm:text-2xl font-bold">${selectedNote.name}</h3>
+            <p class="text-sm text-ink/80 leading-relaxed">${selInfo.scent}</p>
+            ${siblings.length ? `
+              <div class="pt-2 flex flex-wrap items-center gap-1.5">
+                <span class="text-xs font-semibold text-ink/55 mr-1">Also featured in:</span>
+                ${siblings.map(sp => `<a href="product.html?id=${sp.id}" class="text-xs font-bold px-3 py-1 rounded-full bg-mist hover:bg-ink hover:text-white transition">${sp.name} →</a>`).join('')}
+              </div>` : ''}
+          </div>
+        </div>`;
+
+      // Right Column: Main Accords & How It Wears Dashboard
+      const seasons = product.seasons || { spring: 70, summer: 50, autumn: 90, winter: 90 };
+      const dayPct = product.time?.day ?? 60;
+      const nightPct = product.time?.night ?? 85;
+      const totalDayNight = Math.max(1, dayPct + nightPct);
+      const dayShare = Math.round((dayPct / totalDayNight) * 100);
+      const nightShare = 100 - dayShare;
+
+      const dashboardHTML = `
+        <div class="bg-white rounded-card border border-black/10 p-6 space-y-6 lg:sticky lg:top-28">
+          <div>
+            <p class="text-[11px] font-bold uppercase tracking-[0.18em] text-ink/50">Accord Architecture</p>
+            <h3 class="text-xl font-bold mt-1">Main Accords &amp; Wearability</h3>
+          </div>
+
+          <!-- All 5 Main Accords Bars -->
+          <div class="space-y-2.5">
+            ${(product.accords || []).map(a => `
+              <div>
+                <div class="flex justify-between text-xs font-semibold mb-1">
+                  <span>${a.label}</span>
+                  <span class="text-ink/55">${a.pct}%</span>
+                </div>
+                <div class="h-2.5 bg-mist rounded-full overflow-hidden">
+                  <div class="h-full rounded-full accord-fill" style="width:${a.pct}%;background:${a.color}"></div>
+                </div>
+              </div>`).join('')}
+          </div>
+
+          <hr class="border-black/10" />
+
+          <!-- Longevity & Sillage -->
+          <div class="space-y-3">
+            <p class="text-[11px] font-bold uppercase tracking-[0.18em] text-ink/50">30% Extrait Performance</p>
+            <div>
+              <div class="flex justify-between text-xs font-semibold mb-1">
+                <span>Skin &amp; Garment Longevity</span>
+                <span class="text-proof">${product.longevity >= 92 ? '14–18 Hours' : '11–14 Hours'}</span>
+              </div>
+              <div class="h-2 bg-mist rounded-full overflow-hidden"><div class="h-full bg-ink rounded-full" style="width:${product.longevity}%"></div></div>
+            </div>
+            <div>
+              <div class="flex justify-between text-xs font-semibold mb-1">
+                <span>Sillage / Trail Radius</span>
+                <span>${product.sillage >= 90 ? 'Room-Filling' : 'Arm’s Length+'}</span>
+              </div>
+              <div class="h-2 bg-mist rounded-full overflow-hidden"><div class="h-full bg-charcoal rounded-full" style="width:${product.sillage}%"></div></div>
+            </div>
+          </div>
+
+          <hr class="border-black/10" />
+
+          <!-- Seasons & Day/Night Split -->
+          <div class="space-y-4">
+            <p class="text-[11px] font-bold uppercase tracking-[0.18em] text-ink/50">Best Seasons &amp; Time</p>
+            <div class="grid grid-cols-4 gap-2 text-center">
+              ${[['Spring','spring','🌱'],['Summer','summer','☀️'],['Autumn','autumn','🍂'],['Winter','winter','❄️']].map(([lbl,key,ico]) => `
+                <div class="rounded-xl bg-mist p-2.5">
+                  <span class="text-sm block">${ico}</span>
+                  <span class="text-[11px] font-bold block mt-0.5">${lbl}</span>
+                  <div class="mt-1.5 h-1.5 bg-black/10 rounded-full overflow-hidden"><div class="h-full bg-ink rounded-full" style="width:${seasons[key]}%"></div></div>
+                </div>`).join('')}
+            </div>
+
+            <div>
+              <div class="flex justify-between text-xs font-semibold mb-1.5">
+                <span>☀️ Day (${dayPct}%)</span>
+                <span>🌙 Night (${nightPct}%)</span>
+              </div>
+              <div class="h-2.5 rounded-full overflow-hidden flex bg-mist">
+                <div class="bg-concrete h-full" style="width:${dayShare}%"></div>
+                <div class="bg-obsidian h-full" style="width:${nightShare}%"></div>
+              </div>
+            </div>
+          </div>
+        </div>`;
+
+      root.innerHTML = `
+        <div class="max-w-[1260px] mx-auto px-5 lg:px-10 space-y-8">
+          <!-- Studio Header & 4-Tab Evolution Scrubber -->
+          <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-5">
+            <div>
+              <p class="text-xs font-bold uppercase tracking-[0.2em] text-ink/55">SCENTRA Olfactory Studio</p>
+              <h2 class="text-3xl sm:text-[38px] leading-tight mt-1">Fragrance Notes &amp; Skin Evolution</h2>
+              <p class="text-sm sm:text-base text-ink/65 mt-1.5">A journey from first spray to 14-hour dry-down — tap any ingredient card to inspect its origin &amp; role.</p>
+            </div>
+
+            <div class="flex flex-wrap gap-1.5" role="tablist">
+              ${stageTabs.map(([k, lbl]) => `
+                <button
+                  type="button"
+                  onclick="setEvolutionStage('${k}')"
+                  class="px-3.5 py-2 rounded-full text-xs font-bold transition ${activeStage === k ? 'bg-ink text-white' : 'bg-white border border-black/10 text-ink/75 hover:border-ink'}"
+                >${lbl}</button>`).join('')}
+            </div>
+          </div>
+
+          <!-- Live Perfumer's Evolution Narrative Bar -->
+          <div class="bg-white rounded-xl border border-black/10 px-5 py-3.5 flex items-center gap-3 text-sm">
+            <span class="px-2.5 py-0.5 rounded-full bg-obsidian text-white text-[10px] font-bold uppercase tracking-wider shrink-0">On Skin</span>
+            <p class="text-ink/80 leading-snug">${stageBannerText}</p>
+          </div>
+
+          <!-- 2-Column Studio Body -->
+          <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+            <div class="lg:col-span-8 space-y-7">
+              ${tiersHTML}
+              ${dossierHTML}
+            </div>
+            <div class="lg:col-span-4">
+              ${dashboardHTML}
+            </div>
+          </div>
+        </div>`;
+    }
+
+    function stepQty(d) {
+      qty = Math.max(1, qty + d);
+      document.getElementById('pdp-qty').textContent = qty;
+      syncTotals();
+    }
+
+    function syncTotals() {
+      const unit = currentUnitPrice();
+      document.getElementById('pdp-atc-price').textContent = fmt(unit * qty);
+      document.getElementById('sticky-img').src = product.img;
+      document.getElementById('sticky-name').textContent = product.name + (product.type === 'perfume' ? ` (${selectedSize} ML)` : '');
+      document.getElementById('sticky-price').textContent = fmt(unit);
+    }
+
+    function cycleSnippet(dir) {
+      snippetIdx = (snippetIdx + dir + REVIEWS.length) % REVIEWS.length;
+      const r = REVIEWS[snippetIdx];
+      document.getElementById('snip-img').src = r.img;
+      document.getElementById('snip-text').textContent = `“${r.text}”`;
+      document.getElementById('snip-author').textContent = `${r.name} · Verified buyer (${r.city})`;
+    }
+
+    function handlePDPAdd() {
+      const unit = currentUnitPrice();
+      let variant = 'Standard';
+      if (product.type === 'perfume') {
+        variant = `${selectedSize} ML Extrait`;
+      } else if (product.id === 'scentra-box') {
+        variant = boxChoices.map(id => getProduct(id).name).join(' + ');
+      } else {
+        const picks = (window.kitPicks || []).map(id => getProduct(id).name).slice(0, 3).join(', ') + ' + 3 more';
+        variant = `6 × 5 ML (${picks}) + 450 EGP Voucher`;
+      }
+      addToCart({
+        id: product.id,
+        name: product.name,
+        variant,
+        price: unit,
+        qty,
+        img: product.img
+      });
+    }
+
+    function toggleKitPick(id) {
+      if (!window.kitPicks) window.kitPicks = ['bottled-noir', 'honeyed-elixir', 'crimson-540', 'azure-mirage', 'silk-delina', 'bourbon-althair'];
+      if (window.kitPicks.includes(id)) {
+        if (window.kitPicks.length > 1) window.kitPicks = window.kitPicks.filter(x => x !== id);
+      } else if (window.kitPicks.length < 6) {
+        window.kitPicks.push(id);
+      } else {
+        window.kitPicks.shift();
+        window.kitPicks.push(id);
+      }
+      renderBuyBox();
+    }
+
+    function renderReviewsList() {
+      const sorted = [...REVIEWS].sort((a, b) => (a.product === product.id ? -1 : 1));
+      document.getElementById('full-reviews-list').innerHTML = sorted.map(r => {
+        const pf = getProduct(r.product);
+        return `
+          <div class="py-6 flex flex-col sm:flex-row gap-4 justify-between">
+            <div class="space-y-1.5 max-w-2xl">
+              <div class="flex items-center gap-2">
+                <span class="text-[#108474] text-sm tracking-[1px]">★★★★★</span>
+                <span class="font-bold text-sm">${r.name}</span>
+                <span class="text-xs bg-mist px-2 py-0.5 rounded font-medium text-proof">Verified</span>
+                <span class="text-xs text-ink/45">· ${r.city}</span>
+              </div>
+              <p class="text-[15px] text-ink/85 leading-relaxed" dir="auto">${r.text}</p>
+              <p class="text-xs text-ink/50">Purchased: <a href="product.html?id=${pf.id}" class="underline">${pf.name}</a></p>
+            </div>
+            <img src="${r.img}" alt="" class="w-16 h-16 rounded-lg object-cover bg-card shrink-0" />
+          </div>`;
+      }).join('');
+    }
+
+    function submitReview(e) {
+      e.preventDefault();
+      REVIEWS.unshift({
+        name: document.getElementById('rev-name').value,
+        city: document.getElementById('rev-city').value,
+        product: product.id,
+        img: product.img,
+        text: document.getElementById('rev-body').value,
+      });
+      e.target.reset();
+      e.target.classList.add('hidden');
+      renderReviewsList();
+    }
+
+    // Related products
+    document.getElementById('related-grid').innerHTML = PRODUCTS
+      .filter(p => p.id !== product.id)
+      .slice(0, 4)
+      .map(p => productCard(p))
+      .join('');
+
+    // Sticky quick-buy scroll observer (only show after user scrolls well past main Add to Cart)
+    const anchor = document.getElementById('main-atc-anchor');
+    const sticky = document.getElementById('sticky-quick-buy');
+    const updateSticky = () => {
+      const rect = anchor.getBoundingClientRect();
+      const show = window.scrollY > 350 && rect.bottom < 40;
+      sticky.classList.toggle('translate-y-28', !show);
+      sticky.classList.toggle('opacity-0', !show);
+      sticky.classList.toggle('pointer-events-none', !show);
+    };
+    window.addEventListener('scroll', updateSticky, { passive: true });
+
+    renderGallery();
+    renderBuyBox();
+    renderOlfactoryStudio();
+    cycleSnippet(0);
+    renderReviewsList();
+  </script>
+</body>
+</html>
