@@ -8,10 +8,10 @@ body {
 h1, h2, h3, h4, .heading { letter-spacing: -0.02em; font-weight: 700; }
 
 .wordmark {
-  font-weight: 800;
-  letter-spacing: 0.3em;
-  padding: 0 0 4px 0.3em;
-  border-bottom: 3px solid currentColor;
+  font-family: 'Cinzel', 'Palatino Linotype', Georgia, serif;
+  font-weight: 600;
+  letter-spacing: 0.24em;
+  padding: 0 0 0 0.24em;
   line-height: 1;
   display: inline-block;
 }

@@ -1,5 +1,5 @@
 /* =========================================================
-   SCENTRA — Full 20-Product Inspired-By (Dupe) Catalog,
+   ZILÉ — Full 20-Product Inspired-By (Dupe) Catalog,
    Header, Footer, Search, Cart & COD Checkout Engine
    ========================================================= */
 
@@ -36,7 +36,7 @@ const PRODUCTS = [
     price: 950, retail: 6200, rating: 4.9, reviews: 612,
     img: 'assets/c-bottled-noir.jpg',
     altImg: 'assets/p-bottled-noir.jpg',
-    gallery: ['assets/c-bottled-noir.jpg', 'assets/p-bottled-noir.jpg', 'assets/hero-noir.jpg', 'assets/scentra-bottled-noir.jpg'],
+    gallery: ['assets/c-bottled-noir.jpg', 'assets/p-bottled-noir.jpg', 'assets/hero-noir.jpg', 'assets/zile-bottled-noir.jpg'],
     character: 'Woody · Spicy · Charismatic',
     top: 'Red Apple, Bergamot, Black Plum', heart: 'Ceylon Cinnamon, Cardamom, Mahogany', base: 'Cedarwood Log, Vanilla Orchid, Vetiver',
     heroNotes: ['Red Apple', 'Ceylon Cinnamon', 'Cedarwood Log'],
@@ -98,7 +98,7 @@ const PRODUCTS = [
     price: 1250, retail: 19800, rating: 4.9, reviews: 701,
     img: 'assets/c-crimson-540.jpg',
     altImg: 'assets/p-crimson-540.jpg',
-    gallery: ['assets/c-crimson-540.jpg', 'assets/p-crimson-540.jpg', 'assets/scentra-studio-hero.jpg'],
+    gallery: ['assets/c-crimson-540.jpg', 'assets/p-crimson-540.jpg', 'assets/zile-studio-hero.jpg'],
     character: 'Amber · Sweet · Luminous',
     top: 'Red Saffron, Bitter Moroccan Almond', heart: 'Grandiflorum Jasmine, White Cedar', base: 'Ambergris Accord, Fir Resin, Musk',
     heroNotes: ['Red Saffron', 'Bitter Moroccan Almond', 'Ambergris Accord'],
@@ -563,7 +563,7 @@ const PRODUCTS = [
     price: 1150, retail: 13900, rating: 4.8, reviews: 296,
     img: 'assets/c-spiced-vanille.jpg',
     altImg: 'assets/p-spiced-vanille.jpg',
-    gallery: ['assets/c-spiced-vanille.jpg', 'assets/p-spiced-vanille.jpg', 'assets/scentra-studio-hero.jpg'],
+    gallery: ['assets/c-spiced-vanille.jpg', 'assets/p-spiced-vanille.jpg', 'assets/zile-studio-hero.jpg'],
     character: 'Tobacco · Clove · Opulent',
     top: 'Tobacco Leaf, Clove Bud, Ginger', heart: 'Vanilla Blossom, Cacao, Tonka', base: 'Dried Fruits, Benzoin, Guaiac Wood',
     heroNotes: ['Tobacco Leaf', 'Vanilla Blossom', 'Clove Bud'],
@@ -582,19 +582,19 @@ const PRODUCTS = [
       base: 'Plum-like dried fruits, resinous benzoin, and smoky guaiac wood deliver effortless winter authority.',
     },
     longevity: 95, sillage: 90,
-    desc: 'Sweet cured tobacco leaf, aromatic clove, and creamy black vanilla bean with matching matte SCENTRA collector box.',
+    desc: 'Sweet cured tobacco leaf, aromatic clove, and creamy black vanilla bean with matching matte ZILÉ collector box.',
   },
   {
-    id: 'scentra-box', type: 'box', name: 'The SCENTRA Box',
+    id: 'zile-box', type: 'box', name: 'The ZILÉ Box',
     inspired: 'Pick any 3 of 18 scents · 3 × 100 ML',
     aliases: ['box', 'bundle', 'gift', 'set', 'wardrobe'],
     family: 'BUNDLE', gender: 'unisex', tags: ['bestseller'],
     price: 2450, compare: 3450, rating: 4.9, reviews: 845,
     img: 'assets/hero-lineup.jpg',
-    altImg: 'assets/scentra-studio-hero.jpg',
-    gallery: ['assets/hero-lineup.jpg', 'assets/scentra-studio-hero.jpg', 'assets/c-bottled-noir.jpg', 'assets/c-honeyed-elixir.jpg'],
+    altImg: 'assets/zile-studio-hero.jpg',
+    gallery: ['assets/hero-lineup.jpg', 'assets/zile-studio-hero.jpg', 'assets/c-bottled-noir.jpg', 'assets/c-honeyed-elixir.jpg'],
     character: 'Customisable · 3 Collector Boxes Included',
-    desc: 'Build your own 3-bottle wardrobe from all 18 SCENTRA Extrait creations. Each 100 ML bottle arrives in its custom botanical wrap cover & rigid collector box, plus free 2 ML testers.',
+    desc: 'Build your own 3-bottle wardrobe from all 18 ZILÉ Extrait creations. Each 100 ML bottle arrives in its custom botanical wrap cover & rigid collector box, plus free 2 ML testers.',
   },
   {
     id: 'tester-kit', type: 'kit', name: 'Discovery Kit (Pick 6)',
@@ -602,9 +602,9 @@ const PRODUCTS = [
     aliases: ['sample', 'tester', 'discovery', 'kit', 'decant'],
     family: 'SAMPLER', gender: 'unisex', tags: ['new'],
     price: 450, rating: 4.9, reviews: 1204,
-    img: 'assets/scentra-brand-board.jpg',
-    altImg: 'assets/scentra-studio-hero.jpg',
-    gallery: ['assets/scentra-brand-board.jpg', 'assets/hero-lineup.jpg'],
+    img: 'assets/zile-brand-board.jpg',
+    altImg: 'assets/zile-studio-hero.jpg',
+    gallery: ['assets/zile-brand-board.jpg', 'assets/hero-lineup.jpg'],
     character: 'Try any 6 scents before committing',
     desc: 'Choose any six 5 ML sprays from our 18-scent library. Test them on skin across a full week and get the entire 450 EGP credited back on your next 100 ML bottle.',
   },
@@ -802,7 +802,7 @@ const FAMILY_STYLE = {
 };
 
 const REVIEWS = [
-  { name: 'Karim M.', city: 'New Cairo', product: 'bottled-noir', img: 'assets/c-bottled-noir.jpg', text: 'Tested Bottled Noir against my original Boss Bottled on the other wrist. Identical apple-cinnamon opening, and SCENTRA stayed on my shirt till next morning. Love the engraved bottle cover and hard box!' },
+  { name: 'Karim M.', city: 'New Cairo', product: 'bottled-noir', img: 'assets/c-bottled-noir.jpg', text: 'Tested Bottled Noir against my original Boss Bottled on the other wrist. Identical apple-cinnamon opening, and ZILÉ stayed on my shirt till next morning. Love the engraved bottle cover and hard box!' },
   { name: 'Ziad F.', city: 'Heliopolis', product: 'honeyed-elixir', img: 'assets/c-honeyed-elixir.jpg', text: 'Honeyed Elixir is 1:1 Le Male Elixir. The honeycomb artwork on the black bottle cover looks insane on my dresser.' },
   { name: 'Nourhan A.', city: 'Zamalek', product: 'silk-delina', img: 'assets/c-silk-delina.jpg', text: 'سيلك ديلينا تحفة بجد! نفس ريحة ديلينا إكسكلوزيف بالظبط وثبات يوم كامل، والعلبة الكفر شيك جدا للهدايا.' },
   { name: 'Youssef H.', city: 'Alexandria', product: 'azure-mirage', img: 'assets/c-azure-mirage.jpg', text: 'Finally an LV Imagination alternative in Egypt that gets the ginger + black tea dry-down right. Paid COD, arrived in 48 hours.' },
@@ -968,11 +968,11 @@ function productCard(p) {
 }
 
 /* ---------------- Cart state ---------------- */
-let cart = JSON.parse(localStorage.getItem('scentra_cart') || '[]');
+let cart = JSON.parse(localStorage.getItem('zile_cart') || '[]');
 let checkoutStep = 'cart';
 
 function saveCart() {
-  localStorage.setItem('scentra_cart', JSON.stringify(cart));
+  localStorage.setItem('zile_cart', JSON.stringify(cart));
   renderCart();
 }
 function cartCount() { return cart.reduce((a, i) => a + i.qty, 0); }
@@ -1002,7 +1002,7 @@ const NAV = [
   ['New Drops', 'collection.html?tag=new', 'new'],
   ['For Him', 'collection.html?g=him', 'him'],
   ['For Her', 'collection.html?g=her', 'her'],
-  ['Build Your Box', 'product.html?id=scentra-box', 'box'],
+  ['Build Your Box', 'product.html?id=zile-box', 'box'],
 ];
 
 function renderChrome({ transparent = false, active = '' } = {}) {
@@ -1024,10 +1024,10 @@ function renderChrome({ transparent = false, active = '' } = {}) {
         <div class="flex items-center gap-3">
           <button class="lg:hidden" onclick="openDrawer('menu')" aria-label="Menu">${ICON.menu}</button>
           <button class="lg:hidden" onclick="openSearch()" aria-label="Search">${ICON.search}</button>
-          <a href="index.html" class="hidden lg:inline-block"><span class="wordmark text-[22px]">SCENTRA</span></a>
+          <a href="index.html" class="hidden lg:inline-block"><span class="wordmark text-[22px]">ZILÉ</span></a>
         </div>
         <div>
-          <a href="index.html" class="lg:hidden"><span class="wordmark text-lg">SCENTRA</span></a>
+          <a href="index.html" class="lg:hidden"><span class="wordmark text-lg">ZILÉ</span></a>
           <nav class="hidden lg:flex items-center gap-7 text-[15px] font-bold">
             ${NAV.map(([l, h, k]) => `<a href="${h}" class="relative py-1 hover:opacity-70 transition ${active === k ? 'after:absolute after:left-0 after:right-0 after:-bottom-0.5 after:h-[2px] after:bg-current' : ''}">${l}</a>`).join('')}
           </nav>
@@ -1061,7 +1061,7 @@ function renderChrome({ transparent = false, active = '' } = {}) {
       <div class="max-w-[1600px] mx-auto px-5 lg:px-10 pt-16 pb-8">
         <div class="grid grid-cols-1 lg:grid-cols-12 gap-12">
           <div class="lg:col-span-6">
-            <span class="wordmark text-2xl">SCENTRA</span>
+            <span class="wordmark text-2xl">ZILÉ</span>
             <h3 class="text-2xl sm:text-3xl mt-8 max-w-md leading-tight">Sign up for new drops and members-only offers</h3>
             <form onsubmit="event.preventDefault(); this.querySelector('input').value=''; this.querySelector('p').classList.remove('hidden')" class="mt-6 max-w-md">
               <div class="relative">
@@ -1096,9 +1096,9 @@ function renderChrome({ transparent = false, active = '' } = {}) {
           <div class="flex flex-wrap gap-2 text-[11px] font-semibold">
             ${['Cash on Delivery', 'Visa', 'Mastercard', 'InstaPay', 'valU'].map((x) => `<span class="border border-white/20 rounded px-2 py-1">${x}</span>`).join('')}
           </div>
-          <p>© 2026, SCENTRA. All rights reserved.</p>
+          <p>© 2026, ZILÉ. All rights reserved.</p>
         </div>
-        <p class="mt-6 text-[11px] text-white/35 max-w-4xl leading-relaxed">SCENTRA is an independent fragrance house. Designer names are trademarks of their respective owners and are used only to describe the scent profile our perfumes are inspired by. We are not affiliated with these brands.</p>
+        <p class="mt-6 text-[11px] text-white/35 max-w-4xl leading-relaxed">ZILÉ is an independent fragrance house. Designer names are trademarks of their respective owners and are used only to describe the scent profile our perfumes are inspired by. We are not affiliated with these brands.</p>
       </div>
     </footer>`;
 
@@ -1108,7 +1108,7 @@ function renderChrome({ transparent = false, active = '' } = {}) {
 
     <aside id="drawer-menu" class="drawer fixed top-0 left-0 bottom-0 w-[86%] max-w-sm bg-white z-[60] -translate-x-full flex flex-col">
       <div class="flex items-center justify-between h-16 px-5 border-b border-black/5">
-        <span class="wordmark text-lg">SCENTRA</span>
+        <span class="wordmark text-lg">ZILÉ</span>
         <button onclick="closeDrawers()" aria-label="Close">${ICON.close}</button>
       </div>
       <nav class="flex-1 overflow-y-auto px-5 py-4">
@@ -1199,7 +1199,7 @@ function renderCart() {
       <div class="flex-1 flex flex-col items-center justify-center text-center px-8 gap-4">
         <div class="w-16 h-16 rounded-full bg-proof/10 text-proof flex items-center justify-center text-3xl">✓</div>
         <h3 class="text-2xl">Thank you!</h3>
-        <p class="text-ink/65">Order <b>#SC-${Math.floor(10000 + Math.random() * 89999)}</b> is confirmed. We’ll message you on WhatsApp to confirm delivery. Pay cash when it arrives.</p>
+        <p class="text-ink/65">Order <b>#ZL-${Math.floor(10000 + Math.random() * 89999)}</b> is confirmed. We’ll message you on WhatsApp to confirm delivery. Pay cash when it arrives.</p>
         <button onclick="checkoutStep='cart';closeDrawers();renderCart()" class="mt-4 h-12 px-8 rounded-full bg-ink text-white font-semibold">Continue shopping</button>
       </div>`;
     return;

@@ -3,13 +3,13 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Product — SCENTRA</title>
+  <title>Product — ZILÉ</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;500;600;700;800&family=Cinzel:wght@500;600;700&display=swap" rel="stylesheet">
   <script src="https://cdn.tailwindcss.com"></script>
-  <script src="assets/store.js?v=6"></script>
-  <link rel="stylesheet" href="assets/store.css?v=6">
+  <script src="assets/store.js?v=7"></script>
+  <link rel="stylesheet" href="assets/store.css?v=7">
 </head>
 <body>
   <header id="site-header" class="contents"></header>
@@ -63,7 +63,7 @@
 
           <!-- Embedded Judge.me-Style Customer Review Snippet Card Inside Buy-Box -->
           <div class="rounded-card border border-black/10 bg-white p-4 shadow-[0_2px_12px_rgba(0,0,0,0.04)] flex items-start gap-3.5">
-            <img id="snip-img" src="assets/scentra-bottled-noir.jpg" alt="" class="w-14 h-14 rounded-lg object-cover shrink-0 bg-card" />
+            <img id="snip-img" src="assets/zile-bottled-noir.jpg" alt="" class="w-14 h-14 rounded-lg object-cover shrink-0 bg-card" />
             <div class="flex-1 min-w-0">
               <div class="flex items-center justify-between gap-2">
                 <span class="text-[#108474] text-xs tracking-[1px]">★★★★★</span>
@@ -153,17 +153,17 @@
       </div>
     </section>
 
-    <!-- Full-Width Interactive SCENTRA Olfactory Studio (Perfumes Only) -->
+    <!-- Full-Width Interactive ZILÉ Olfactory Studio (Perfumes Only) -->
     <section id="olfactory-studio" class="hidden bg-mist/90 border-y border-black/5 py-12 lg:py-20"></section>
 
     <!-- Mid-Page Bundle Banner (Exact il-vanto PDP Cross-Sell Section) -->
     <section class="relative h-[420px] sm:h-[500px] overflow-hidden my-10">
-      <img src="assets/scentra-studio-hero.jpg" alt="Build Your SCENTRA Box" class="absolute inset-0 w-full h-full object-cover">
+      <img src="assets/zile-studio-hero.jpg" alt="Build Your ZILÉ Box" class="absolute inset-0 w-full h-full object-cover">
       <div class="absolute inset-0 bg-gradient-to-t from-black/75 via-black/25 to-transparent"></div>
       <div class="relative h-full max-w-[1600px] mx-auto px-5 lg:px-10 flex flex-col justify-end pb-12 sm:pb-16">
         <p class="text-white/85 text-xs sm:text-sm font-bold uppercase tracking-[0.2em]">3 × 100 ML · SAVE 600 EGP + FREE SHIPPING</p>
         <h2 class="text-white text-3xl sm:text-5xl leading-tight mt-2 max-w-xl">Why stop at one? Build your 3-scent box.</h2>
-        <a href="product.html?id=scentra-box" class="mt-6 h-12 px-8 rounded-full bg-white text-ink font-semibold text-sm inline-flex items-center self-start hover:bg-frosted transition">Customize your box</a>
+        <a href="product.html?id=zile-box" class="mt-6 h-12 px-8 rounded-full bg-white text-ink font-semibold text-sm inline-flex items-center self-start hover:bg-frosted transition">Customize your box</a>
       </div>
     </section>
 
@@ -209,10 +209,10 @@
           <div>
             <p class="text-xs font-bold uppercase tracking-wider text-ink/50 mb-3">Customer photos</p>
             <div class="flex gap-2.5 overflow-x-auto no-scrollbar">
-              <img src="assets/scentra-bottled-noir.jpg" class="w-20 h-20 rounded-lg object-cover shrink-0" alt="">
+              <img src="assets/zile-bottled-noir.jpg" class="w-20 h-20 rounded-lg object-cover shrink-0" alt="">
               <img src="assets/life-hand.jpg" class="w-20 h-20 rounded-lg object-cover shrink-0" alt="">
               <img src="assets/life-shelf.jpg" class="w-20 h-20 rounded-lg object-cover shrink-0" alt="">
-              <img src="assets/scentra-studio-hero.jpg" class="w-20 h-20 rounded-lg object-cover shrink-0" alt="">
+              <img src="assets/zile-studio-hero.jpg" class="w-20 h-20 rounded-lg object-cover shrink-0" alt="">
             </div>
           </div>
 
@@ -252,8 +252,8 @@
     const pid = new URLSearchParams(location.search).get('id') || 'bottled-noir';
     const product = getProduct(pid) || PRODUCTS[0];
 
-    renderChrome({ transparent: false, active: product.id === 'scentra-box' ? 'box' : '' });
-    document.title = `${product.name} — SCENTRA`;
+    renderChrome({ transparent: false, active: product.id === 'zile-box' ? 'box' : '' });
+    document.title = `${product.name} — ZILÉ`;
 
     let selectedSize = '100';
     let qty = 1;
@@ -287,7 +287,7 @@
         stage.innerHTML = `
           <div class="w-full h-full bg-obsidian text-white p-5 sm:p-10 flex flex-col justify-between overflow-hidden">
             <div class="flex items-center justify-between gap-2">
-              <span class="wordmark text-xs sm:text-base">SCENTRA</span>
+              <span class="wordmark text-xs sm:text-base">ZILÉ</span>
               <span class="text-[10px] sm:text-xs uppercase tracking-[0.18em] text-concrete">Olfactory Pyramid</span>
             </div>
 
@@ -390,7 +390,7 @@
         ];
         vArea.innerHTML = `
           <div>
-            <div class="flex justify-between text-sm mb-2"><span class="font-bold">Size</span><a href="product.html?id=scentra-box" class="text-xs font-semibold underline text-ink/65 hover:text-ink">Or pick 3 × 100 ML for 2,450 EGP →</a></div>
+            <div class="flex justify-between text-sm mb-2"><span class="font-bold">Size</span><a href="product.html?id=zile-box" class="text-xs font-semibold underline text-ink/65 hover:text-ink">Or pick 3 × 100 ML for 2,450 EGP →</a></div>
             <div class="grid grid-cols-3 gap-2.5">
               ${opts.map(([val, label, pr, sub]) => `
                 <button onclick="selectedSize='${val}';renderBuyBox()" class="p-3 rounded-card border text-left transition ${selectedSize === val ? 'border-2 border-ink bg-mist' : 'border-black/15 hover:border-ink'}">
@@ -400,7 +400,7 @@
                 </button>`).join('')}
             </div>
           </div>`;
-      } else if (product.id === 'scentra-box') {
+      } else if (product.id === 'zile-box') {
         const allPerfumes = perfumes();
         vArea.innerHTML = `
           <div class="space-y-3 bg-mist p-4 rounded-card">
@@ -700,7 +700,7 @@
           <!-- Studio Header & 4-Tab Evolution Scrubber -->
           <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-5">
             <div>
-              <p class="text-xs font-bold uppercase tracking-[0.2em] text-ink/55">SCENTRA Olfactory Studio</p>
+              <p class="text-xs font-bold uppercase tracking-[0.2em] text-ink/55">ZILÉ Olfactory Studio</p>
               <h2 class="text-3xl sm:text-[38px] leading-tight mt-1">Fragrance Notes &amp; Skin Evolution</h2>
               <p class="text-sm sm:text-base text-ink/65 mt-1.5">A journey from first spray to 14-hour dry-down — tap any ingredient card to inspect its origin &amp; role.</p>
             </div>
@@ -761,7 +761,7 @@
       let variant = 'Standard';
       if (product.type === 'perfume') {
         variant = `${selectedSize} ML Extrait`;
-      } else if (product.id === 'scentra-box') {
+      } else if (product.id === 'zile-box') {
         variant = boxChoices.map(id => getProduct(id).name).join(' + ');
       } else {
         const picks = (window.kitPicks || []).map(id => getProduct(id).name).slice(0, 3).join(', ') + ' + 3 more';
