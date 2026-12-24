@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://mohammednoureldeen.github.io/scentra-perfumes/sitemap.xml
