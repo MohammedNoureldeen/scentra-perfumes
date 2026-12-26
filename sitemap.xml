@@ -8,9 +8,9 @@
     <xhtml:link rel="alternate" hreflang="ar-EG" href="https://mohammednoureldeen.github.io/scentra-perfumes/ar/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://mohammednoureldeen.github.io/scentra-perfumes/"/>
     <image:image><image:loc>https://mohammednoureldeen.github.io/scentra-perfumes/assets/duom/og-share.jpg</image:loc><image:title>DUOM Extrait de Parfum collection</image:title></image:image>
-    <image:image><image:loc>https://mohammednoureldeen.github.io/scentra-perfumes/assets/duom/set-kit.jpg</image:loc><image:title>DUOM Discovery Kit — 6 x 5 ML sample set</image:title></image:image>
-    <image:image><image:loc>https://mohammednoureldeen.github.io/scentra-perfumes/assets/duom/gift.jpg</image:loc><image:title>The DUOM Box gift presentation</image:title></image:image>
-    <image:image><image:loc>https://mohammednoureldeen.github.io/scentra-perfumes/assets/duom/set-tester.jpg</image:loc><image:title>DUOM Tester Bundle — pick any 6 scents in 10 ML or 30 ML</image:title></image:image>
+    <image:image><image:loc>https://mohammednoureldeen.github.io/scentra-perfumes/assets/duom/hero-3d.jpg</image:loc><image:title>DUOM Bottled Noir on sunlit limestone</image:title></image:image>
+    <image:image><image:loc>https://mohammednoureldeen.github.io/scentra-perfumes/assets/duom/night-3d.jpg</image:loc><image:title>The DUOM Box collector presentation</image:title></image:image>
+    <image:image><image:loc>https://mohammednoureldeen.github.io/scentra-perfumes/assets/duom/atoms-3d.jpg</image:loc><image:title>DUOM Discovery Kit &amp; Tester Bundle atomisers</image:title></image:image>
   </url>
   <url>
     <loc>https://mohammednoureldeen.github.io/scentra-perfumes/ar/</loc>
@@ -18,9 +18,9 @@
     <xhtml:link rel="alternate" hreflang="ar-EG" href="https://mohammednoureldeen.github.io/scentra-perfumes/ar/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://mohammednoureldeen.github.io/scentra-perfumes/"/>
     <image:image><image:loc>https://mohammednoureldeen.github.io/scentra-perfumes/assets/duom/og-share.jpg</image:loc><image:title>DUOM Extrait de Parfum collection</image:title></image:image>
-    <image:image><image:loc>https://mohammednoureldeen.github.io/scentra-perfumes/assets/duom/set-kit.jpg</image:loc><image:title>DUOM Discovery Kit — 6 x 5 ML sample set</image:title></image:image>
-    <image:image><image:loc>https://mohammednoureldeen.github.io/scentra-perfumes/assets/duom/gift.jpg</image:loc><image:title>The DUOM Box gift presentation</image:title></image:image>
-    <image:image><image:loc>https://mohammednoureldeen.github.io/scentra-perfumes/assets/duom/set-tester.jpg</image:loc><image:title>DUOM Tester Bundle — pick any 6 scents in 10 ML or 30 ML</image:title></image:image>
+    <image:image><image:loc>https://mohammednoureldeen.github.io/scentra-perfumes/assets/duom/hero-3d.jpg</image:loc><image:title>DUOM Bottled Noir on sunlit limestone</image:title></image:image>
+    <image:image><image:loc>https://mohammednoureldeen.github.io/scentra-perfumes/assets/duom/night-3d.jpg</image:loc><image:title>The DUOM Box collector presentation</image:title></image:image>
+    <image:image><image:loc>https://mohammednoureldeen.github.io/scentra-perfumes/assets/duom/atoms-3d.jpg</image:loc><image:title>DUOM Discovery Kit &amp; Tester Bundle atomisers</image:title></image:image>
   </url>
   <url>
     <loc>https://mohammednoureldeen.github.io/scentra-perfumes/collections/</loc>
@@ -169,16 +169,16 @@
     <image:image><image:loc>https://mohammednoureldeen.github.io/scentra-perfumes/assets/duom/p-spiced-vanille.jpg</image:loc><image:title>Spiced Vanille — DUOM Extrait de Parfum</image:title></image:image>
   </url>
   <url>
-    <loc>https://mohammednoureldeen.github.io/scentra-perfumes/perfumes/zile-box/</loc>
-    <image:image><image:loc>https://mohammednoureldeen.github.io/scentra-perfumes/assets/duom/set-box.jpg</image:loc><image:title>The DUOM Box — DUOM Extrait de Parfum</image:title></image:image>
+    <loc>https://mohammednoureldeen.github.io/scentra-perfumes/perfumes/duom-box/</loc>
+    <image:image><image:loc>https://mohammednoureldeen.github.io/scentra-perfumes/assets/duom/night-3d.jpg</image:loc><image:title>The DUOM Box — DUOM Extrait de Parfum</image:title></image:image>
   </url>
   <url>
     <loc>https://mohammednoureldeen.github.io/scentra-perfumes/perfumes/tester-kit/</loc>
-    <image:image><image:loc>https://mohammednoureldeen.github.io/scentra-perfumes/assets/duom/set-kit.jpg</image:loc><image:title>Discovery Kit (Pick 6) — DUOM Extrait de Parfum</image:title></image:image>
+    <image:image><image:loc>https://mohammednoureldeen.github.io/scentra-perfumes/assets/duom/atoms-3d.jpg</image:loc><image:title>Discovery Kit (Pick 6) — DUOM Extrait de Parfum</image:title></image:image>
   </url>
   <url>
     <loc>https://mohammednoureldeen.github.io/scentra-perfumes/perfumes/tester-bundle-6/</loc>
-    <image:image><image:loc>https://mohammednoureldeen.github.io/scentra-perfumes/assets/duom/set-tester.jpg</image:loc><image:title>DUOM Tester Bundle (Pick 6) — DUOM Extrait de Parfum</image:title></image:image>
+    <image:image><image:loc>https://mohammednoureldeen.github.io/scentra-perfumes/assets/duom/atoms-3d.jpg</image:loc><image:title>DUOM Tester Bundle (Pick 6) — DUOM Extrait de Parfum</image:title></image:image>
   </url>
   <url>
     <loc>https://mohammednoureldeen.github.io/scentra-perfumes/dupes/</loc>
@@ -251,5 +251,6 @@
   </url>
   <url>
     <loc>https://mohammednoureldeen.github.io/scentra-perfumes/about/</loc>
+    <image:image><image:loc>https://mohammednoureldeen.github.io/scentra-perfumes/assets/duom/house.jpg</image:loc><image:title>DUOM Extrait de Parfum collection presentation</image:title></image:image>
   </url>
 </urlset>
