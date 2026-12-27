@@ -38,12 +38,6 @@
     <loc>https://mohammednoureldeen.github.io/scentra-perfumes/collections/for-him/</loc>
   </url>
   <url>
-    <loc>https://mohammednoureldeen.github.io/scentra-perfumes/collections/for-her/</loc>
-  </url>
-  <url>
-    <loc>https://mohammednoureldeen.github.io/scentra-perfumes/collections/unisex/</loc>
-  </url>
-  <url>
     <loc>https://mohammednoureldeen.github.io/scentra-perfumes/collections/long-lasting/</loc>
   </url>
   <url>
@@ -95,10 +89,6 @@
     <image:image><image:loc>https://mohammednoureldeen.github.io/scentra-perfumes/assets/duom/p-velvet-khamrah.jpg</image:loc><image:title>Velvet Khamrah — DUOM Extrait de Parfum</image:title></image:image>
   </url>
   <url>
-    <loc>https://mohammednoureldeen.github.io/scentra-perfumes/perfumes/libre-blanc/</loc>
-    <image:image><image:loc>https://mohammednoureldeen.github.io/scentra-perfumes/assets/duom/p-libre-blanc.jpg</image:loc><image:title>Libre Blanc — DUOM Extrait de Parfum</image:title></image:image>
-  </url>
-  <url>
     <loc>https://mohammednoureldeen.github.io/scentra-perfumes/perfumes/frosted-avent/</loc>
     <xhtml:link rel="alternate" hreflang="en-EG" href="https://mohammednoureldeen.github.io/scentra-perfumes/perfumes/frosted-avent/"/>
     <xhtml:link rel="alternate" hreflang="ar-EG" href="https://mohammednoureldeen.github.io/scentra-perfumes/ar/perfumes/frosted-avent/"/>
@@ -111,20 +101,6 @@
     <xhtml:link rel="alternate" hreflang="ar-EG" href="https://mohammednoureldeen.github.io/scentra-perfumes/ar/perfumes/frosted-avent/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://mohammednoureldeen.github.io/scentra-perfumes/perfumes/frosted-avent/"/>
     <image:image><image:loc>https://mohammednoureldeen.github.io/scentra-perfumes/assets/duom/p-frosted-avent.jpg</image:loc><image:title>فروستد أفينت — DUOM Extrait de Parfum</image:title></image:image>
-  </url>
-  <url>
-    <loc>https://mohammednoureldeen.github.io/scentra-perfumes/perfumes/silk-delina/</loc>
-    <xhtml:link rel="alternate" hreflang="en-EG" href="https://mohammednoureldeen.github.io/scentra-perfumes/perfumes/silk-delina/"/>
-    <xhtml:link rel="alternate" hreflang="ar-EG" href="https://mohammednoureldeen.github.io/scentra-perfumes/ar/perfumes/silk-delina/"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://mohammednoureldeen.github.io/scentra-perfumes/perfumes/silk-delina/"/>
-    <image:image><image:loc>https://mohammednoureldeen.github.io/scentra-perfumes/assets/duom/p-silk-delina.jpg</image:loc><image:title>Silk Delina — DUOM Extrait de Parfum</image:title></image:image>
-  </url>
-  <url>
-    <loc>https://mohammednoureldeen.github.io/scentra-perfumes/ar/perfumes/silk-delina/</loc>
-    <xhtml:link rel="alternate" hreflang="en-EG" href="https://mohammednoureldeen.github.io/scentra-perfumes/perfumes/silk-delina/"/>
-    <xhtml:link rel="alternate" hreflang="ar-EG" href="https://mohammednoureldeen.github.io/scentra-perfumes/ar/perfumes/silk-delina/"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://mohammednoureldeen.github.io/scentra-perfumes/perfumes/silk-delina/"/>
-    <image:image><image:loc>https://mohammednoureldeen.github.io/scentra-perfumes/assets/duom/p-silk-delina.jpg</image:loc><image:title>سيلك ديلينا — DUOM Extrait de Parfum</image:title></image:image>
   </url>
   <url>
     <loc>https://mohammednoureldeen.github.io/scentra-perfumes/perfumes/nomade-smoke/</loc>
@@ -145,20 +121,6 @@
   <url>
     <loc>https://mohammednoureldeen.github.io/scentra-perfumes/perfumes/cerise-noire/</loc>
     <image:image><image:loc>https://mohammednoureldeen.github.io/scentra-perfumes/assets/duom/p-cerise-noire.jpg</image:loc><image:title>Cerise Noire — DUOM Extrait de Parfum</image:title></image:image>
-  </url>
-  <url>
-    <loc>https://mohammednoureldeen.github.io/scentra-perfumes/perfumes/espresso-femme/</loc>
-    <xhtml:link rel="alternate" hreflang="en-EG" href="https://mohammednoureldeen.github.io/scentra-perfumes/perfumes/espresso-femme/"/>
-    <xhtml:link rel="alternate" hreflang="ar-EG" href="https://mohammednoureldeen.github.io/scentra-perfumes/ar/perfumes/espresso-femme/"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://mohammednoureldeen.github.io/scentra-perfumes/perfumes/espresso-femme/"/>
-    <image:image><image:loc>https://mohammednoureldeen.github.io/scentra-perfumes/assets/duom/p-espresso-femme.jpg</image:loc><image:title>Espresso Femme — DUOM Extrait de Parfum</image:title></image:image>
-  </url>
-  <url>
-    <loc>https://mohammednoureldeen.github.io/scentra-perfumes/ar/perfumes/espresso-femme/</loc>
-    <xhtml:link rel="alternate" hreflang="en-EG" href="https://mohammednoureldeen.github.io/scentra-perfumes/perfumes/espresso-femme/"/>
-    <xhtml:link rel="alternate" hreflang="ar-EG" href="https://mohammednoureldeen.github.io/scentra-perfumes/ar/perfumes/espresso-femme/"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://mohammednoureldeen.github.io/scentra-perfumes/perfumes/espresso-femme/"/>
-    <image:image><image:loc>https://mohammednoureldeen.github.io/scentra-perfumes/assets/duom/p-espresso-femme.jpg</image:loc><image:title>إسبريسو فيم — DUOM Extrait de Parfum</image:title></image:image>
   </url>
   <url>
     <loc>https://mohammednoureldeen.github.io/scentra-perfumes/perfumes/chestnut-flame/</loc>
@@ -196,14 +158,6 @@
     <image:image><image:loc>https://mohammednoureldeen.github.io/scentra-perfumes/assets/duom/p-frosted-avent.jpg</image:loc><image:title>Frosted Avent — DUOM Extrait de Parfum</image:title></image:image>
   </url>
   <url>
-    <loc>https://mohammednoureldeen.github.io/scentra-perfumes/dupes/delina-dupe-egypt/</loc>
-    <image:image><image:loc>https://mohammednoureldeen.github.io/scentra-perfumes/assets/duom/p-silk-delina.jpg</image:loc><image:title>Silk Delina — DUOM Extrait de Parfum</image:title></image:image>
-  </url>
-  <url>
-    <loc>https://mohammednoureldeen.github.io/scentra-perfumes/dupes/black-opium-dupe-egypt/</loc>
-    <image:image><image:loc>https://mohammednoureldeen.github.io/scentra-perfumes/assets/duom/p-espresso-femme.jpg</image:loc><image:title>Espresso Femme — DUOM Extrait de Parfum</image:title></image:image>
-  </url>
-  <url>
     <loc>https://mohammednoureldeen.github.io/scentra-perfumes/dupes/bleu-de-chanel-dupe-egypt/</loc>
     <image:image><image:loc>https://mohammednoureldeen.github.io/scentra-perfumes/assets/duom/p-midnight-bleu.jpg</image:loc><image:title>Midnight Bleu — DUOM Extrait de Parfum</image:title></image:image>
   </url>
@@ -224,18 +178,6 @@
     <xhtml:link rel="alternate" hreflang="en-EG" href="https://mohammednoureldeen.github.io/scentra-perfumes/shipping/"/>
     <xhtml:link rel="alternate" hreflang="ar-EG" href="https://mohammednoureldeen.github.io/scentra-perfumes/ar/shipping/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://mohammednoureldeen.github.io/scentra-perfumes/shipping/"/>
-  </url>
-  <url>
-    <loc>https://mohammednoureldeen.github.io/scentra-perfumes/returns/</loc>
-    <xhtml:link rel="alternate" hreflang="en-EG" href="https://mohammednoureldeen.github.io/scentra-perfumes/returns/"/>
-    <xhtml:link rel="alternate" hreflang="ar-EG" href="https://mohammednoureldeen.github.io/scentra-perfumes/ar/returns/"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://mohammednoureldeen.github.io/scentra-perfumes/returns/"/>
-  </url>
-  <url>
-    <loc>https://mohammednoureldeen.github.io/scentra-perfumes/ar/returns/</loc>
-    <xhtml:link rel="alternate" hreflang="en-EG" href="https://mohammednoureldeen.github.io/scentra-perfumes/returns/"/>
-    <xhtml:link rel="alternate" hreflang="ar-EG" href="https://mohammednoureldeen.github.io/scentra-perfumes/ar/returns/"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://mohammednoureldeen.github.io/scentra-perfumes/returns/"/>
   </url>
   <url>
     <loc>https://mohammednoureldeen.github.io/scentra-perfumes/faq/</loc>
