@@ -617,8 +617,8 @@ html[data-theme="sand"] .theme-dot { background: #121212; border-color: #D4B886;
    ========================================================================== */
 .hero-atelier {
   position: relative;
-  height: calc(100svh - var(--ann-h));
-  min-height: 620px;
+  height: calc(88svh - var(--ann-h)); /* leaves the offer cover peeking in */
+  min-height: 580px;
   max-height: 940px;
   overflow: hidden;
   background-color: #CBBBA2;
@@ -631,7 +631,7 @@ html[data-theme="sand"] .theme-dot { background: #121212; border-color: #D4B886;
   width: 100%;
   height: 100%;
   object-fit: cover;
-  object-position: 18% 58%;
+  object-position: 18% 15%;
   animation: heroBreath 9s var(--ease-atelier) both;
   transform-origin: 24% 66%;
 }
@@ -687,7 +687,7 @@ html[data-theme="sand"] .theme-dot { background: #121212; border-color: #D4B886;
 @media (max-width: 820px) {
   .hero-atelier {
     height: auto;
-    min-height: 100svh;
+    min-height: 0;
     max-height: none;
     display: flex;
     flex-direction: column;
@@ -704,7 +704,7 @@ html[data-theme="sand"] .theme-dot { background: #121212; border-color: #D4B886;
     inset: auto;
     width: 100%;
     height: auto;
-    aspect-ratio: 3 / 4;
+    aspect-ratio: 1 / 1;
     object-fit: cover;
     object-position: 50% 90%;
     animation: none;
@@ -740,6 +740,60 @@ html[data-theme="sand"] .theme-dot { background: #121212; border-color: #D4B886;
     color: var(--alabaster);
   }
 }
+
+/* Offer cover: full-width link right under the hero */
+.offer-cover {
+  position: relative;
+  display: flex;
+  align-items: center;
+  min-height: clamp(460px, 43.75vw, 760px);
+  overflow: hidden;
+  background-color: #3A2113;
+  color: #F7F4EE;
+  text-decoration: none;
+}
+.offer-cover img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: 0% 60%;
+}
+.offer-cover::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(90deg, rgba(30, 16, 8, 0) 46%, rgba(30, 16, 8, 0.55) 72%);
+}
+.offer-cover-copy {
+  position: absolute;
+  z-index: 1;
+  right: var(--gutter);
+  width: min(38%, 480px);
+  text-align: start;
+}
+.offer-cover .eyebrow { color: #F0DDB8; }
+.offer-cover-title { font-family: var(--font-display); font-size: clamp(2.8rem, 5.4vw, 5.2rem); font-weight: 500; line-height: 1; color: inherit; margin-block-end: 16px; }
+[dir="rtl"] .offer-cover-title { font-size: clamp(3.2rem, 6.2vw, 6rem); }
+.offer-cover-title span { display: block; color: #F0DDB8; }
+.offer-cover-text { font-size: 1rem; line-height: 1.65; max-width: 32ch; margin-block-end: 24px; }
+.offer-cover-btn { background: #F7F4EE; color: #121212; border-color: #F7F4EE; }
+.offer-cover:hover .offer-cover-btn { background: #E6D2AB; border-color: #E6D2AB; }
+.offer-cover:active .offer-cover-btn { background: #D4B886; border-color: #D4B886; }
+.offer-cover:focus-visible { outline: 3px solid #F7F4EE; outline-offset: -8px; }
+
+@media (max-width: 820px) {
+  .offer-cover { display: block; min-height: 0; aspect-ratio: 4 / 5; max-height: 900px; width: 100%; }
+  .offer-cover img { object-position: 50% 100%; }
+  .offer-cover::after { background: linear-gradient(180deg, rgba(30, 16, 8, 0.6) 0%, rgba(30, 16, 8, 0.4) 34%, rgba(30, 16, 8, 0) 52%); }
+  .offer-cover-copy { inset: 0; width: auto; padding: 24px var(--gutter) 0; text-align: center; }
+  .offer-cover-title, [dir="rtl"] .offer-cover-title { font-size: clamp(2.3rem, 11vw, 4rem); margin-block-end: 8px; }
+  .offer-cover-title span { display: inline; }
+  .offer-cover-text { font-size: 0.9rem; margin: 0 auto; }
+  .offer-cover-btn { position: absolute; left: 50%; bottom: 16px; min-height: 48px; padding-block: 10px; transform: translateX(-50%); white-space: nowrap; }
+}
+@media (max-width: 360px) { .offer-cover-text { display: none; } }
 
 /* ==========================================================================
    CHAPTER 2: Obsidian Open-Air Twin-Finder Search
