@@ -132,15 +132,45 @@
   </url>
   <url>
     <loc>https://mohammednoureldeen.github.io/scentra-perfumes/perfumes/duom-box/</loc>
+    <xhtml:link rel="alternate" hreflang="en-EG" href="https://mohammednoureldeen.github.io/scentra-perfumes/perfumes/duom-box/"/>
+    <xhtml:link rel="alternate" hreflang="ar-EG" href="https://mohammednoureldeen.github.io/scentra-perfumes/ar/perfumes/duom-box/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://mohammednoureldeen.github.io/scentra-perfumes/perfumes/duom-box/"/>
     <image:image><image:loc>https://mohammednoureldeen.github.io/scentra-perfumes/assets/duom/night-3d.jpg</image:loc><image:title>The DUOM Box — DUOM Extrait de Parfum</image:title></image:image>
   </url>
   <url>
+    <loc>https://mohammednoureldeen.github.io/scentra-perfumes/ar/perfumes/duom-box/</loc>
+    <xhtml:link rel="alternate" hreflang="en-EG" href="https://mohammednoureldeen.github.io/scentra-perfumes/perfumes/duom-box/"/>
+    <xhtml:link rel="alternate" hreflang="ar-EG" href="https://mohammednoureldeen.github.io/scentra-perfumes/ar/perfumes/duom-box/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://mohammednoureldeen.github.io/scentra-perfumes/perfumes/duom-box/"/>
+    <image:image><image:loc>https://mohammednoureldeen.github.io/scentra-perfumes/assets/duom/night-3d.jpg</image:loc><image:title>بوكس دُوم (٣ عطور × ١٠٠ مل) — DUOM Extrait de Parfum</image:title></image:image>
+  </url>
+  <url>
     <loc>https://mohammednoureldeen.github.io/scentra-perfumes/perfumes/tester-kit/</loc>
+    <xhtml:link rel="alternate" hreflang="en-EG" href="https://mohammednoureldeen.github.io/scentra-perfumes/perfumes/tester-kit/"/>
+    <xhtml:link rel="alternate" hreflang="ar-EG" href="https://mohammednoureldeen.github.io/scentra-perfumes/ar/perfumes/tester-kit/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://mohammednoureldeen.github.io/scentra-perfumes/perfumes/tester-kit/"/>
     <image:image><image:loc>https://mohammednoureldeen.github.io/scentra-perfumes/assets/duom/atoms-3d.jpg</image:loc><image:title>Discovery Kit (Pick 6) — DUOM Extrait de Parfum</image:title></image:image>
   </url>
   <url>
+    <loc>https://mohammednoureldeen.github.io/scentra-perfumes/ar/perfumes/tester-kit/</loc>
+    <xhtml:link rel="alternate" hreflang="en-EG" href="https://mohammednoureldeen.github.io/scentra-perfumes/perfumes/tester-kit/"/>
+    <xhtml:link rel="alternate" hreflang="ar-EG" href="https://mohammednoureldeen.github.io/scentra-perfumes/ar/perfumes/tester-kit/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://mohammednoureldeen.github.io/scentra-perfumes/perfumes/tester-kit/"/>
+    <image:image><image:loc>https://mohammednoureldeen.github.io/scentra-perfumes/assets/duom/atoms-3d.jpg</image:loc><image:title>مجموعة التجربة (اختر ٦ × ٥ مل) — DUOM Extrait de Parfum</image:title></image:image>
+  </url>
+  <url>
     <loc>https://mohammednoureldeen.github.io/scentra-perfumes/perfumes/tester-bundle-6/</loc>
+    <xhtml:link rel="alternate" hreflang="en-EG" href="https://mohammednoureldeen.github.io/scentra-perfumes/perfumes/tester-bundle-6/"/>
+    <xhtml:link rel="alternate" hreflang="ar-EG" href="https://mohammednoureldeen.github.io/scentra-perfumes/ar/perfumes/tester-bundle-6/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://mohammednoureldeen.github.io/scentra-perfumes/perfumes/tester-bundle-6/"/>
     <image:image><image:loc>https://mohammednoureldeen.github.io/scentra-perfumes/assets/duom/atoms-3d.jpg</image:loc><image:title>DUOM Tester Bundle (Pick 6) — DUOM Extrait de Parfum</image:title></image:image>
+  </url>
+  <url>
+    <loc>https://mohammednoureldeen.github.io/scentra-perfumes/ar/perfumes/tester-bundle-6/</loc>
+    <xhtml:link rel="alternate" hreflang="en-EG" href="https://mohammednoureldeen.github.io/scentra-perfumes/perfumes/tester-bundle-6/"/>
+    <xhtml:link rel="alternate" hreflang="ar-EG" href="https://mohammednoureldeen.github.io/scentra-perfumes/ar/perfumes/tester-bundle-6/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://mohammednoureldeen.github.io/scentra-perfumes/perfumes/tester-bundle-6/"/>
+    <image:image><image:loc>https://mohammednoureldeen.github.io/scentra-perfumes/assets/duom/atoms-3d.jpg</image:loc><image:title>باكدج تيستر دُوم (اختر ٦ عطور) — DUOM Extrait de Parfum</image:title></image:image>
   </url>
   <url>
     <loc>https://mohammednoureldeen.github.io/scentra-perfumes/dupes/</loc>
