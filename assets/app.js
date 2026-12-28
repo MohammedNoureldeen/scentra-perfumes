@@ -396,6 +396,26 @@ var homeGrid = document.getElementById('home-product-grid');
 if (homeGrid && document.getElementById('family-count')) {
   var homeCards = Array.from(homeGrid.querySelectorAll('.product-card'));
   var families = document.querySelectorAll('.family-tab');
+  var familyTrack = document.getElementById('family-tabs');
+  var familySteps = document.querySelectorAll('[data-family-step]');
+  function updateFamilySteps() {
+    var position = Math.abs(familyTrack.scrollLeft);
+    var end = familyTrack.scrollWidth - familyTrack.clientWidth;
+    familySteps[0].disabled = position < 2;
+    familySteps[1].disabled = position >= end - 2;
+  }
+  familySteps.forEach(function (button) {
+    button.addEventListener('click', function () {
+      var step = families[1].offsetLeft - families[0].offsetLeft;
+      familyTrack.scrollBy({
+        left: step * Number(button.dataset.familyStep),
+        behavior: window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'instant' : 'smooth'
+      });
+    });
+  });
+  familyTrack.addEventListener('scroll', updateFamilySteps, { passive: true });
+  window.addEventListener('resize', updateFamilySteps);
+  updateFamilySteps();
   var resetFamily = document.querySelector('[data-home-family="all"]');
   var showAll = document.querySelector('[data-show-all]');
   var resultCount = document.getElementById('family-count');
