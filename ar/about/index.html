@@ -36,11 +36,11 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@600&amp;family=Markazi+Text:wght@400;500;600&amp;family=IBM+Plex+Sans+Arabic:wght@300;400;500;600&amp;display=swap">
-  <link rel="stylesheet" href="../../assets/styles.css?v=offers-1">
+  <link rel="stylesheet" href="../../assets/styles.css?v=atelier-3">
   <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"الرئيسية","item":"https://mohammednoureldeen.github.io/scentra-perfumes/ar/"},{"@type":"ListItem","position":2,"name":"عن دار دُوم","item":"https://mohammednoureldeen.github.io/scentra-perfumes/ar/about/"}]}</script>
   <script>(function(){try{var t=localStorage.getItem('duom_theme_v1');if(t==='sand'||t==='noir'){document.documentElement.setAttribute('data-theme',t);}else{document.documentElement.setAttribute('data-theme','noir');}}catch(e){document.documentElement.setAttribute('data-theme','noir');}})();</script>
   <script id="store-config" type="application/json">{"brandName":"DUOM","whatsappNumber":"","productNames":{"bottled-noir":["Bottled Noir","بوتلد نوار"],"honeyed-elixir":["Honeyed Elixir","هاني إلكسير"],"crimson-540":["Crimson 540","كريمسون 540"],"mineral-sauvage":["Mineral Sauvage","مينيرال سوفاج"],"bourbon-althair":["Bourbon Althaïr","بوربون ألتائير"],"azure-mirage":["Azure Mirage","أزور ميراج"],"velvet-khamrah":["Velvet Khamrah","فيلفت خمرة"],"frosted-avent":["Frosted Avent","فروستد أفينت"],"nomade-smoke":["Nomade Smoke","نوماد سموك"],"midnight-bleu":["Midnight Bleu","ميدنايت بلو"],"royal-stallion":["Royal Stallion","رويال ستاليون"],"golden-naxos":["Golden Naxos","جولدن ناكسوس"],"cerise-noire":["Cerise Noire","سيريز نوار"],"chestnut-flame":["Chestnut Flame","تشيستنات فليم"],"spiced-vanille":["Spiced Vanille","سبايسد فانيل"],"duom-box":["The DUOM Box","بوكس دُوم (٣ عطور × ١٠٠ مل)"],"tester-kit":["Discovery Kit (Pick 6)","مجموعة التجربة (اختر ٦ × ٥ مل)"],"tester-bundle-6":["DUOM Tester Bundle (Pick 6)","باكدج تيستر دُوم (اختر ٦ عطور)"]},"freeShipThreshold":2000,"shippingFee":60,"orderFormEndpoint":"","analytics":{"ga4Id":"","metaPixelId":"","tiktokPixelId":""}}</script>
-  <script defer src="../../assets/app.js?v=offers-1"></script>
+  <script defer src="../../assets/app.js?v=atelier-3"></script>
 </head>
 <body>
   <a class="skip-link" href="#main-content">انتقل إلى المحتوى الرئيسي</a>
@@ -174,9 +174,10 @@
   <div id="cart-dialog" class="drawer-backdrop" role="dialog" aria-modal="true" aria-labelledby="cart-title" hidden>
     <div class="drawer-panel">
       <div class="drawer-header">
-        <h2 id="cart-title" class="drawer-title">حقيبة التسوق</h2>
+        <h2 id="cart-title" class="drawer-title">حقيبة التسوق <span data-bag-quantity></span></h2>
         <button type="button" class="icon-btn" data-close-dialog aria-label="إغلاق الحقيبة">✕</button>
       </div>
+      <p class="sr-only" role="status" id="cart-feedback"></p>
       <div id="cart-drawer-body" class="drawer-body"></div>
       <div id="cart-drawer-footer" class="drawer-footer" hidden>
         <div style="display:flex;justify-content:space-between;font-size:0.9375rem;">
@@ -192,7 +193,7 @@
           <strong id="cart-total" class="text-gold">0</strong>
         </div>
         <p class="text-muted" style="font-size:0.8125rem;">الدفع عند الاستلام في كل المحافظات · عينة تجربة مجانية مع كل زجاجة كاملة.</p>
-        <button type="button" class="btn btn-primary btn-lg btn-block" data-open-dialog="checkout-dialog">عرض ملخص الحقيبة</button>
+        <button type="button" class="btn btn-primary btn-lg btn-block" data-open-dialog="checkout-dialog">مراجعة الحقيبة</button>
       </div>
     </div>
   </div>
@@ -244,15 +245,30 @@
           </form>
         </div>
 
-        <div id="checkout-confirm-wrap" class="confirm-box" hidden>
-          <h3 tabindex="-1" id="summary-heading">الطلب عبر واتساب غير متاح حاليًا</h3>
-          <p style="font-size:0.875rem;color:var(--ink-secondary-dark);">
-            تقدر تنسخ الملخص وترجع لحقيبتك في أي وقت. لم يُرسل أي طلب.
-          </p>
-          <pre id="confirm-order-text" class="summary-pre"></pre>
-          <a id="confirm-wa-link" class="btn btn-whatsapp btn-lg btn-block" hidden target="_blank" rel="noopener noreferrer">فتح واتساب وإرسال الطلب</a>
-          <button id="confirm-copy-btn" type="button" class="btn btn-outline-light btn-block">نسخ تفاصيل الطلب</button>
+        <div id="checkout-confirm-wrap" hidden>
+          <div class="review-heading">
+            <h3 tabindex="-1" id="summary-heading">اختياراتك</h3>
+            <button type="button" class="edit-bag" data-open-dialog="cart-dialog">تعديل الحقيبة</button>
+          </div>
+          <div id="review-items"></div>
+          <dl class="review-totals">
+            <div><dt>المجموع الفرعي</dt><dd id="review-subtotal"></dd></div>
+            <div><dt>الشحن</dt><dd id="review-shipping"></dd></div>
+            <div><dt>الإجمالي</dt><dd id="review-total"></dd></div>
+          </dl>
+          <p class="review-payment">الدفع عند الاستلام</p>
+          <p class="review-notice">الطلب عبر واتساب غير متاح حاليًا. انسخ الملخص للرجوع إليه لاحقًا. لم يتم إرسال أي طلب.</p>
+          <pre id="confirm-order-text" class="summary-pre" tabindex="0" hidden></pre>
         </div>
+      </div>
+      <div id="review-actions" class="drawer-footer" hidden>
+        <a id="confirm-wa-link" class="btn btn-whatsapp btn-lg btn-block" hidden target="_blank" rel="noopener noreferrer">فتح واتساب</a>
+        <button id="confirm-copy-btn" type="button" class="btn btn-primary btn-block">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><rect x="8" y="8" width="13" height="13" rx="2"/><path d="M15 5V3H3v12h2"/></svg>
+          <span>نسخ ملخص الحقيبة</span>
+        </button>
+        <p class="copy-feedback" role="status"></p>
+        <button type="button" class="continue-shopping" data-close-dialog>متابعة التسوق</button>
       </div>
     </div>
   </div>
