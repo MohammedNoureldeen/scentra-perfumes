@@ -36,12 +36,12 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400&amp;family=Montserrat:wght@300;400;500;600&amp;family=IBM+Plex+Sans+Arabic:wght@500&amp;display=swap">
-  <link rel="stylesheet" href="./assets/styles.css?v=atelier-3">
+  <link rel="stylesheet" href="./assets/styles.css?v=atelier-4">
   <script type="application/ld+json">{"@context":"https://schema.org","@type":"Organization","name":"DUOM","url":"https://mohammednoureldeen.github.io/scentra-perfumes/","logo":"https://mohammednoureldeen.github.io/scentra-perfumes/assets/icon-512.png","image":"https://mohammednoureldeen.github.io/scentra-perfumes/assets/duom/og-share.jpg","areaServed":"EG"}</script>
   <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebSite","name":"DUOM","url":"https://mohammednoureldeen.github.io/scentra-perfumes/","inLanguage":["en-EG","ar-EG"],"potentialAction":{"@type":"SearchAction","target":{"@type":"EntryPoint","urlTemplate":"https://mohammednoureldeen.github.io/scentra-perfumes/dupes/?q={search_term_string}"},"query-input":"required name=search_term_string"}}</script>
   <script>(function(){try{var t=localStorage.getItem('duom_theme_v1');if(t==='sand'||t==='noir'){document.documentElement.setAttribute('data-theme',t);}else{document.documentElement.setAttribute('data-theme','noir');}}catch(e){document.documentElement.setAttribute('data-theme','noir');}})();</script>
   <script id="store-config" type="application/json">{"brandName":"DUOM","whatsappNumber":"","productNames":{"bottled-noir":["Bottled Noir","بوتلد نوار"],"honeyed-elixir":["Honeyed Elixir","هاني إلكسير"],"crimson-540":["Crimson 540","كريمسون 540"],"mineral-sauvage":["Mineral Sauvage","مينيرال سوفاج"],"bourbon-althair":["Bourbon Althaïr","بوربون ألتائير"],"azure-mirage":["Azure Mirage","أزور ميراج"],"velvet-khamrah":["Velvet Khamrah","فيلفت خمرة"],"frosted-avent":["Frosted Avent","فروستد أفينت"],"nomade-smoke":["Nomade Smoke","نوماد سموك"],"midnight-bleu":["Midnight Bleu","ميدنايت بلو"],"royal-stallion":["Royal Stallion","رويال ستاليون"],"golden-naxos":["Golden Naxos","جولدن ناكسوس"],"cerise-noire":["Cerise Noire","سيريز نوار"],"chestnut-flame":["Chestnut Flame","تشيستنات فليم"],"spiced-vanille":["Spiced Vanille","سبايسد فانيل"],"duom-box":["The DUOM Box","بوكس دُوم (٣ عطور × ١٠٠ مل)"],"tester-kit":["Discovery Kit (Pick 6)","مجموعة التجربة (اختر ٦ × ٥ مل)"],"tester-bundle-6":["DUOM Tester Bundle (Pick 6)","باكدج تيستر دُوم (اختر ٦ عطور)"]},"freeShipThreshold":2000,"shippingFee":60,"orderFormEndpoint":"","analytics":{"ga4Id":"","metaPixelId":"","tiktokPixelId":""}}</script>
-  <script defer src="./assets/app.js?v=atelier-3"></script>
+  <script defer src="./assets/app.js?v=atelier-4"></script>
 </head>
 <body class="page-home">
   <a class="skip-link" href="#main-content">Skip to main content</a>
@@ -78,8 +78,11 @@
 
     <section class="hero-atelier" id="offer" aria-labelledby="campaign-title">
       <a class="campaign-photo" href="./perfumes/tester-kit/">
-        <img src="./assets/duom/discovery-campaign.webp" srcset="./assets/duom/discovery-campaign-small.webp 1280w, ./assets/duom/discovery-campaign.webp 1983w"
-             sizes="(max-width: 700px) 850px, (max-width: 1200px) 1200px, 100vw" width="1983" height="793" fetchpriority="high" alt="Build the DUOM Discovery Kit">
+        <picture>
+          <source media="(max-width: 700px)" srcset="./assets/duom/discovery-portrait.webp" width="1086" height="1448">
+          <img src="./assets/duom/discovery-campaign.webp" srcset="./assets/duom/discovery-campaign-small.webp 1280w, ./assets/duom/discovery-campaign.webp 1983w"
+             sizes="(max-width: 1200px) 1200px, 100vw" width="1983" height="793" fetchpriority="high" alt="Build the DUOM Discovery Kit">
+        </picture>
       </a>
       <div class="container hero-atelier-copy">
         <span class="eyebrow">The DUOM Discovery Kit</span>
@@ -98,7 +101,7 @@
           <h2 class="section-title" id="family-heading">Shop by scent family</h2>
           <a class="collection-link" href="./collections/">View all scents<svg class="direction-arrow" width="24" height="18" viewBox="0 0 24 18" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true"><path d="M1 9h21m-7-7 7 7-7 7"/></svg></a>
         </div>
-        <div class="family-tabs" role="group" aria-labelledby="family-heading">
+        <div id="family-tabs" class="family-tabs" role="group" aria-labelledby="family-heading">
           <button type="button" class="family-tab" data-home-family="WOODY" aria-controls="home-product-grid" aria-pressed="false">
             <img src="./assets/duom/family-woody.webp" alt="" width="502" height="502" loading="lazy" decoding="async">
             <span>Woody</span><svg class="direction-arrow" width="24" height="18" viewBox="0 0 24 18" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true"><path d="M1 9h21m-7-7 7 7-7 7"/></svg>
@@ -123,6 +126,10 @@
         <div class="family-results">
           <p role="status" aria-atomic="true" id="family-count">15 fragrances</p>
           <button type="button" data-home-family="all" aria-controls="home-product-grid" hidden>Clear filter</button>
+          <div class="family-nav">
+            <button type="button" data-family-step="-1" aria-label="Previous scent family" aria-controls="family-tabs"><svg class="direction-arrow" width="24" height="18" viewBox="0 0 24 18" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M22 9H2m7-7L2 9l7 7"/></svg></button>
+            <button type="button" data-family-step="1" aria-label="Next scent family" aria-controls="family-tabs"><svg class="direction-arrow" width="24" height="18" viewBox="0 0 24 18" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M2 9h20m-7-7 7 7-7 7"/></svg></button>
+          </div>
         </div>
         <div id="home-product-grid" class="product-grid product-grid--home">
       <article class="product-card" data-order="0" data-gender="him" data-family="WOODY" data-occasions="Date Night,Winter" data-notes="Red Apple,Bergamot,Black Plum,Ceylon Cinnamon,Cardamom,Mahogany,Cedarwood Log,Vanilla Orchid,Vetiver" data-price="950">
