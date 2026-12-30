@@ -1,14 +1,14 @@
 {
-  "name": "DUOM — Extrait de Parfum",
-  "short_name": "DUOM",
-  "description": "Designer-inspired Extrait de Parfum in Egypt — Cash on Delivery nationwide.",
+  "name": "ESSENCE — Eau de Parfum",
+  "short_name": "ESSENCE",
+  "description": "Designer-inspired Eau de Parfum in Egypt — Cash on Delivery nationwide.",
   "lang": "en-EG",
   "dir": "ltr",
   "start_url": ".",
   "scope": ".",
   "display": "standalone",
-  "background_color": "#121212",
-  "theme_color": "#121212",
+  "background_color": "#faf7f0",
+  "theme_color": "#faf7f0",
   "icons": [
     {
       "src": "assets/icon-192.png",
