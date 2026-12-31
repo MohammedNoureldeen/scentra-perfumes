@@ -37,7 +37,7 @@ if (id === 'menu-dialog') {
   var offers = backdrop.querySelector('.menu-offers');
   if (offers) offers.open = false;
 }
-backdrop.hidden = false;document.body.classList.add('modal-open');var drawerBody = backdrop.querySelector('.drawer-body');if (drawerBody) drawerBody.scrollTop = 0;var focusables = getFocusable(backdrop);if (focusables.length) {focusables[0].focus({preventScroll:true});}}function closeDialog(backdrop) {var target = backdrop || activeDialog;if (!target) return;target.hidden = true;if (activeDialog === target) {activeDialog = null;}document.body.classList.remove('modal-open');if (lastTrigger && typeof lastTrigger.focus === 'function') {lastTrigger.focus();}lastTrigger = null;}document.addEventListener('keydown', function (e) {if (!activeDialog) return;if (e.key === 'Escape') {e.preventDefault();closeDialog(activeDialog);return;}if (e.key === 'Tab') {var focusables = getFocusable(activeDialog);if (!focusables.length) return;var first = focusables[0];var last = focusables[focusables.length - 1];if (e.shiftKey && document.activeElement === first) {e.preventDefault();last.focus();} else if (!e.shiftKey && document.activeElement === last) {e.preventDefault();first.focus();}}});document.addEventListener('click', function (e) {var openBtn = e.target.closest('[data-open-dialog]');if (openBtn) {var dlgId = openBtn.getAttribute('data-open-dialog');if (dlgId === 'cart-dialog') renderCart();if (dlgId === 'checkout-dialog') openCheckoutView();if (dlgId === 'search-dialog') {openDialog(dlgId, openBtn);var inp = document.getElementById('modal-search-input');if (inp) setTimeout(function () { inp.focus(); }, 20);loadCatalog().then(function () { runModalSearch(); });return;}openDialog(dlgId, openBtn);return;}var closeBtn = e.target.closest('[data-close-dialog]');if (closeBtn) {closeDialog(closeBtn.closest('.drawer-backdrop'));return;}if (e.target.classList && e.target.classList.contains('drawer-backdrop')) {closeDialog(e.target);}});
+backdrop.hidden = false;document.body.classList.add('modal-open');var drawerBody = backdrop.querySelector('.drawer-body');if (drawerBody) drawerBody.scrollTop = 0;var focusables = getFocusable(backdrop);if (focusables.length) {focusables[0].focus({preventScroll:true});}}function closeDialog(backdrop) {var target = backdrop || activeDialog;if (!target) return;target.hidden = true;if (activeDialog === target) {activeDialog = null;}document.body.classList.remove('modal-open');if (lastTrigger && typeof lastTrigger.focus === 'function') {lastTrigger.focus();}lastTrigger = null;}document.addEventListener('keydown', function (e) {if (!activeDialog) return;if (e.key === 'Escape') {e.preventDefault();closeDialog(activeDialog);return;}if (e.key === 'Tab') {var focusables = getFocusable(activeDialog);if (!focusables.length) return;var first = focusables[0];var last = focusables[focusables.length - 1];if (e.shiftKey && (document.activeElement === first || !focusables.includes(document.activeElement))) {e.preventDefault();last.focus();} else if (!e.shiftKey && document.activeElement === last) {e.preventDefault();first.focus();}}});document.addEventListener('click', function (e) {var openBtn = e.target.closest('[data-open-dialog]');if (openBtn) {var dlgId = openBtn.getAttribute('data-open-dialog');if (dlgId === 'cart-dialog') renderCart();if (dlgId === 'checkout-dialog') openCheckoutView();if (dlgId === 'search-dialog') {openDialog(dlgId, openBtn);var inp = document.getElementById('modal-search-input');if (inp) setTimeout(function () { inp.focus(); }, 20);loadCatalog().then(function () { runModalSearch(); });return;}openDialog(dlgId, openBtn);return;}var closeBtn = e.target.closest('[data-close-dialog]');if (closeBtn) {closeDialog(closeBtn.closest('.drawer-backdrop'));return;}if (e.target.classList && e.target.classList.contains('drawer-backdrop')) {closeDialog(e.target);}});
 function westernDigits(value) {
   return String(value).replace(/[٠-٩]/g, function (d) { return '٠١٢٣٤٥٦٧٨٩'.indexOf(d); });
 }
@@ -577,234 +577,220 @@ themeBtns.forEach(function (btn) {
     return (ar && it.arName) ? it.arName : it.name;
   }
 
-  function itemInspired(it) {
-    return (ar && it.arInspired) ? it.arInspired : (it.inspired || '');
-  }
-
-  /* 1. Guided 3-Question Scent Finder Drawer */
-  var finderState = { step: 0, occasion: null, vibe: null, intensity: null };
-  var FINDER_QUESTIONS = [
-    {
-      key: 'occasion',
-      title: ar ? 'هتلبس العطر إمتى أكتر؟' : 'When will you wear it most?',
-      sub: ar ? 'اختر الجو أو المناسبة الأساسية عشان نرشّحلك عطور مناسبة لطقس مصر.' : 'Pick your primary setting so we match Egypt’s climate and your occasion.',
-      options: [
-        { val: 'summer_office', title: ar ? 'للشغل والنهار وحر الصيف' : 'Office, daytime & Cairo summer', desc: ar ? 'عطور منعشة ونظيفة مش تقيلة في الحر' : 'Crisp, clean scents that stay effortless in heat' },
-        { val: 'winter_date', title: ar ? 'سهرات الشتاء والمواعيد' : 'Winter nights & date nights', desc: ar ? 'دافئة، جذابة، وفواحة في الجو البارد' : 'Warm, magnetic scents built for cool evenings' },
-        { val: 'formal', title: ar ? 'أفراح ومناسبات رسمية' : 'Weddings & formal events', desc: ar ? 'حضور فاخر يلفِت الأنظار في القاعات' : 'Polished statement scents that stand out in a room' },
-        { val: 'versatile', title: ar ? 'عطر واحد لكل الأوقات' : 'One signature for everything', desc: ar ? 'متوازن ينفع شغل وخروج طول السنة' : 'Balanced crowd-pleasers that work year-round' }
-      ]
-    },
-    {
-      key: 'vibe',
-      title: ar ? 'إيه الطابع العطري اللي بيجذبك؟' : 'What scent vibe draws you in?',
-      sub: ar ? 'اختار الإحساس الأقرب لذوقك — مش لازم تكون عارف أسماء براندات.' : 'Pick the feeling you enjoy most — no designer knowledge needed.',
-      options: [
-        { val: 'fresh', title: ar ? 'منعش، حمضيات وشاي نظيف' : 'Crisp citrus, clean tea & fresh air', desc: ar ? 'برغموت، جريب فروت، زنجبيل، أمبروكسان' : 'Bergamot, grapefruit, black tea, clean woods' },
-        { val: 'sweet', title: ar ? 'حلو، عسل وفانيليا وتوفي' : 'Sweet gourmand — honey, vanilla & praline', desc: ar ? 'عسل، كرز، توفي، قرفة وفانيليا كريمية' : 'Wild honey, black cherry, cinnamon, roasted tonka' },
-        { val: 'amber', title: ar ? 'عنبري دافئ وفاخر' : 'Warm, luminous amber & spice', desc: ar ? 'زعفران، لوز مر، فانيليا بوربون وعنبر' : 'Red saffron, bitter almond, bourbon vanilla, amber' },
-        { val: 'woody', title: ar ? 'خشبي داكن، توابل أو عود مدخن' : 'Dark woods, spice & smoky oud', desc: ar ? 'تفاح متبّل، حبهان، تبغ أو عود وبخور' : 'Spiced apple, cardamom, tobacco leaf, smoky oud' }
-      ]
-    },
-    {
-      key: 'intensity',
-      title: ar ? 'تحب قوة الفوحان تكون إزاي؟' : 'How bold do you want the trail?',
-      sub: ar ? 'عطورنا كلها Eau de Parfum، لكن الفوحان بيختلف من عطر للتاني.' : 'All ESSENCE scents are Eau de Parfum, but projection varies by profile.',
-      options: [
-        { val: 'safe', title: ar ? 'ناعم وآمن للشغل' : 'Clean & office-safe', desc: ar ? 'فوحان متوسط راقٍ قريب منك بدون إزعاج' : 'Moderate, polished aura — never overpowering' },
-        { val: 'balanced', title: ar ? 'متوازن ولافت للانتباه' : 'Balanced & noticeable', desc: ar ? 'حضور واضح يترك أثر جميل لما تعدّي' : 'Strong, compliment-getting trail for day or night' },
-        { val: 'bold', title: ar ? 'قوي جداً ويملأ المكان' : 'Bold & room-filling', desc: ar ? 'أعلى ثبات وفوحان للسهرات والمناسبات' : 'Maximum longevity and projection for nights out' }
-      ]
-    }
+  // The finder uses only the current catalogue. Keep choices while the tab is open.
+  const t = (en, eg) => ar ? eg : en;
+  const questions = [
+    {key:'vibe', title:t('Which scent draws you in?', 'أنهي ريحة بتشدّك؟'), options:[
+      ['fresh', t('Fresh citrus','حمضيات منعشة'), t('Grapefruit & ginger','جريب فروت وزنجبيل'), 'fresh'],
+      ['woody', t('Deep woods','أخشاب غنية'), t('Cedar & smoky oud','أرز وعود مدخّن'), 'woody'],
+      ['amber', t('Warm amber','عنبر دافي'), t('Saffron & spice','زعفران وتوابل'), 'amber'],
+      ['sweet', t('Soft vanilla','فانيليا حلوة'), t('Honey & praline','عسل وبرالين'), 'gourmand']
+    ]},
+    {key:'occasion', title:t('When will you wear it most?', 'هتلبسه إمتى أكتر؟'), options:[
+      ['Work/Office', t('At work','في الشغل'),t('Meetings & everyday wear','اجتماعات ويوم طويل'),'M3 8h18v12H3z M8 8V4h8v4 M3 12q9 5 18 0 M12 13v3'],
+      ['Summer', t('Sunny days','في الحرّ'),t('Hot days outdoors','خروجات الصبح والصيف'),'M17 12a5 5 0 1 1-10 0 5 5 0 1 1 10 0 M12 1v3m0 16v3M1 12h3m16 0h3M4 4l2 2m12 12 2 2M4 20l2-2M18 6l2-2'],
+      ['Date Night',t('Evenings','بالليل'),t('Dinner & nights out','عشا وسهرات'),'M20 15A9 9 0 0 1 9 3a9 9 0 1 0 11 12Z M17 3v6m-3-3h6'],
+      ['Wedding/Formal',t('Celebrations','في المناسبات'),t('Weddings & formal events','أفراح وحفلات رسمية'),'M3 9l4-5h10l4 5-9 12Z M3 9h18M12 21 8 9l4-5 4 5-4 12']
+    ]},
+    {key:'intensity', title:t('How much of a trail?', 'تحب فوحانه يكون إزاي؟'), options:[
+      [3,t('Subtle','هادي'),t('Up close','اللي قريب منك يلاحظه')],
+      [4,t('Noticeable','متوازن'),t('As you walk by','يسيب أثر وإنت ماشي')],
+      [5,t('Bold','قوي'),t('A lasting presence','حضوره واضح في المكان')]
+    ]}
   ];
+  const finderKey = 'essence-finder-v1';
+  let answers = {}, step = 0, scents = [], viewVersion = 0;
+  try {
+    const saved = JSON.parse(sessionStorage.getItem(finderKey));
+    if (saved && questions.every(q => q.options.some(o => o[0] === saved[q.key]))) {
+      answers = saved;
+      step = questions.length;
+    }
+  } catch (_) {}
 
-  function ensureFinderDialog() {
-    var existing = document.getElementById('scent-finder-dialog');
-    if (existing) return existing;
-    var wrap = document.createElement('div');
-    wrap.id = 'scent-finder-dialog';
-    wrap.className = 'drawer-backdrop';
-    wrap.setAttribute('role', 'dialog');
-    wrap.setAttribute('aria-modal', 'true');
-    wrap.setAttribute('aria-labelledby', 'finder-title');
-    wrap.hidden = true;
-    wrap.innerHTML =
-      '<div class="drawer-panel">' +
-        '<div class="drawer-header">' +
-          '<h2 id="finder-title" class="drawer-title">' + (ar ? 'اكتشف عطرك في ٣٠ ثانية' : '30-Second Scent Finder') + '</h2>' +
-          '<button type="button" class="icon-btn" data-close-dialog aria-label="' + (ar ? 'إغلاق' : 'Close') + '">✕</button>' +
-        '</div>' +
-        '<div id="finder-body" class="drawer-body"></div>' +
-      '</div>';
-    document.body.appendChild(wrap);
-    return wrap;
+  function rememberFinder() {
+    try { sessionStorage.setItem(finderKey,JSON.stringify(answers)); } catch (_) {}
   }
 
-  function scoreScents(scents, ans) {
-    return scents.map(function (s) {
-      var score = 0;
-      var occ = s.occasions || [];
-      if (ans.occasion === 'summer_office') {
-        if (occ.indexOf('Summer') !== -1) score += 5;
-        if (occ.indexOf('Work/Office') !== -1) score += 4;
-      } else if (ans.occasion === 'winter_date') {
-        if (occ.indexOf('Winter') !== -1) score += 4;
-        if (occ.indexOf('Date Night') !== -1) score += 4;
-      } else if (ans.occasion === 'formal') {
-        if (occ.indexOf('Wedding/Formal') !== -1) score += 6;
-        if (occ.indexOf('Date Night') !== -1) score += 2;
-      } else if (ans.occasion === 'versatile') {
-        if (occ.indexOf('Work/Office') !== -1) score += 4;
-        if (occ.indexOf('Summer') !== -1) score += 3;
-        if (s.id === 'crimson-540' || s.id === 'royal-stallion' || s.id === 'bottled-noir') score += 3;
-      }
+  const crumbs = document.querySelector('.breadcrumbs .container');
+  if (step === questions.length && crumbs && document.querySelector('#pdp-app')) {
+    const resume = document.createElement('button');
+    resume.className = 'finder-resume';
+    resume.type = 'button';
+    resume.setAttribute('data-open-finder','');
+    resume.textContent = t('Compare my matches','قارن ترشيحاتي');
+    crumbs.appendChild(resume);
+  }
 
-      if (s.vibe === ans.vibe) score += 5;
-      if (ans.vibe === 'amber' && s.family === 'GOURMAND') score += 2;
-      if (ans.vibe === 'sweet' && s.family === 'AMBER') score += 2;
-      if (ans.vibe === 'woody' && s.id === 'spiced-vanille') score += 2;
+  function rankScents() {
+    const favourite = scents.find(s => s.id === answers.favourite);
+    return scents.map(s => {
+      const sameFamily = s.vibe === answers.vibe;
+      const occasion = s.occasions.includes(answers.occasion);
+      const distance = Math.abs(s.intensity - answers.intensity);
+      const affinity = !favourite ? 0 : s === favourite ? 6 :
+        (s.vibe === favourite.vibe ? 2 : 0) + Math.min(2, s.notes.filter(n => favourite.notes.includes(n)).length);
+      const score = (sameFamily ? 6 : 0) + (occasion ? 4 : 0) + (4 - 2 * distance) + affinity;
+      return {s, score, sameFamily, occasion, distance};
+    }).sort((a,b) => b.score - a.score || a.distance - b.distance || a.s.price - b.s.price);
+  }
 
-      var inten = Number(s.intensity) || 4;
-      if (ans.intensity === 'safe') {
-        score += (inten <= 3 ? 4 : (inten === 4 ? 1 : -2));
-      } else if (ans.intensity === 'balanced') {
-        score += (inten === 4 ? 4 : (inten === 3 ? 3 : 1));
-      } else if (ans.intensity === 'bold') {
-        score += (inten >= 5 ? 5 : (inten === 4 ? 2 : -1));
-      }
-      return { scent: s, score: score };
-    }).sort(function (a, b) { return b.score - a.score; });
+  function finderDialog() {
+    let dialog = document.getElementById('scent-finder-dialog');
+    if (dialog) return dialog;
+    dialog = document.createElement('div');
+    dialog.id = 'scent-finder-dialog';
+    dialog.className = 'drawer-backdrop';
+    dialog.hidden = true;
+    dialog.setAttribute('role','dialog');
+    dialog.setAttribute('aria-modal','true');
+    dialog.setAttribute('aria-labelledby','finder-title');
+    dialog.innerHTML = `
+      <div class="finder-panel">
+        <div class="finder-head">
+          <button type="button" data-finder-back>${t('Back','رجوع')}</button>
+          <h2 id="finder-title">${t('ESSENCE · Scent finder','إيسنس · اكتشف عطرك')}</h2>
+          <button type="button" data-close-dialog aria-label="${t('Close','إغلاق')}">
+            <svg aria-hidden="true" width="19" height="19" viewBox="0 0 20 20" stroke="currentColor"><path d="M3 3l14 14M17 3 3 17"/></svg>
+          </button>
+        </div>
+        <div id="finder-body" class="drawer-body"></div>
+      </div>`;
+    document.body.appendChild(dialog);
+    return dialog;
+  }
+
+  function optionVisual(q, option) {
+    if (q.key === 'vibe') return `<img src="${ROOT}assets/essence/family-${option[3]}.webp" width="180" height="180" alt="">`;
+    const art = q.key === 'occasion' ? `<path d="${option[3]}"/>` :
+      [3,6,9].map((r,i) => `<circle cx="12" cy="12" r="${r}" opacity="${i < option[0]-2 ? 1 : .18}"/>`).join('');
+    return `<svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linejoin="round" stroke-linecap="round">${art}</svg>`;
+  }
+
+  function questionView(q) {
+    const last = q.key === 'intensity';
+    return `
+      <div class="finder-progress" aria-hidden="true">${questions.map((_,i)=>`<i class="${i<=step?'filled':''}"></i>`).join('')}</div>
+      <h3 tabindex="-1"><small>${t('Step','الخطوة')} ${(step+1).toLocaleString(ar?'ar-EG':'en')} ${t('of 3','من ٣')}</small>${q.title}</h3>
+      <div class="finder-options ${q.key}">
+        ${q.options.map((o,i)=>`<button type="button" data-finder-pick="${i}" aria-pressed="${answers[q.key]===o[0]}">
+          ${optionVisual(q,o)}<strong>${o[1]}</strong><span>${o[2]}</span></button>`).join('')}
+      </div>
+      ${last ? `<label class="finder-favourite">${t('Already love a perfume? (optional)','في عطر بتحبّه؟ (اختياري)')}
+        <select id="finder-favourite"><option value="">${t('No preference','مش فارقة')}</option>
+        ${scents.map(s=>`<option dir="ltr" value="${escapeHtml(s.id)}" ${answers.favourite===s.id?'selected':''}>${escapeHtml(s.inspired)}</option>`).join('')}</select>
+      </label>
+      <button class="btn btn-primary" data-finder-show ${answers.intensity?'':'disabled'}>${t('See my matches','شوف ترشيحاتي')}</button>`
+      : `<p>${t('Choose one to continue','اختار واحدة عشان تكمّل')}</p>`}`;
+  }
+
+  function comparisonView() {
+    const ranked = rankScents();
+    const order = Array.isArray(answers.order) ? answers.order : [];
+    if (order.length === ranked.length && ranked.every(x=>order.includes(x.s.id))) {
+      ranked.sort((a,b)=>order.indexOf(a.s.id)-order.indexOf(b.s.id));
+    } else delete answers.order;
+    const top = ranked.slice(0,3);
+    const best = top[0];
+    const kit = storePrefix+'perfumes/tester-kit/?preselect='+encodeURIComponent(ranked.slice(0,6).map(x=>x.s.id).join(','))+'&from=quiz';
+    const reasons = questions.map((q,i)=>[best.sameFamily,best.occasion,!best.distance][i] ?
+      q.options.find(o=>o[0]===answers[q.key])[1] : null).filter(Boolean);
+    if (best.s.id === answers.favourite) reasons.push(t('Your favourite','عطرك المفضّل'));
+    const row = (label,value) => `<tr><th colspan="3">${label}</th></tr><tr>${top.map(({s})=>`<td><span class="sr-only">${label} </span>${escapeHtml(value(s))}</td>`).join('')}</tr>`;
+    return `
+      <h3 tabindex="-1">${t('Your three matches','أنسب ٣ عطور ليك')}</h3>
+      <p>${order.length ? t('Swap any scent to try a different combination.','بدّل أي عطر عشان تجرّب توليفة تانية.') :
+        t('Why we picked ','رشّحنا ')+'<b>'+escapeHtml(itemTitle(best.s))+'</b> · '+reasons.join(' · ')}</p>
+      <table class="finder-compare" aria-label="${t('Compare fragrances','مقارنة العطور')}">
+       <thead><tr>${top.map(({s})=>`<th scope="col"><a href="${escapeHtml(productUrl(s))}"><img src="${escapeHtml(imgUrl(s.img))}" width="130" height="130" alt="">${escapeHtml(itemTitle(s))}</a></th>`).join('')}</tr></thead>
+       <tbody>
+       ${row(t('Scent','الريحة'),s=>t(s.mood,s.arMood))}
+       ${row(t('Wear time on skin','الثبات على البشرة'),s=>t(s.longevity,s.arLongevity).replace(/ on skin| على البشرة/g,''))}
+       ${row(t('Projection','الفوحان'),s=>t(s.sillage,s.arSillage).split('·')[0])}
+       ${row(t('100 ml','١٠٠ مل'),s=>fmt(s.price)+' '+T.currency)}
+       <tr>${top.map(({s},i)=>`<td><button type="button" class="finder-swap" data-finder-swap="${i}" aria-label="${t('Swap ','بدّل ')}${escapeHtml(itemTitle(s))}">${t('Swap','بدّل')}</button></td>`).join('')}</tr>
+       </tbody>
+      </table>
+      <a class="btn btn-primary" data-finder-kit href="${escapeHtml(kit)}">${t('Try all 3 + 3 more · 450 EGP','جرّب التلاتة و٣ كمان بـ ٤٥٠ ج.م')}</a>
+      <p>${t('Pick six 5 ml samples. Take 450 EGP off your first 100 ml bottle.','٦ عينات × ٥ مل تقدر تبدّلها. سعر المجموعة بيتخصم من أول زجاجة ١٠٠ مل.')}</p>
+      <button class="finder-reset" data-finder-restart>${t('Start again','ابدأ من جديد')}</button>`;
   }
 
   function renderFinder() {
-    var body = document.getElementById('finder-body');
-    if (!body) return;
-    if (finderState.step < FINDER_QUESTIONS.length) {
-      var q = FINDER_QUESTIONS[finderState.step];
-      var pct = Math.round(((finderState.step + 1) / FINDER_QUESTIONS.length) * 100);
-      var stepText = ar
-        ? 'سؤال ' + pickNum(finderState.step + 1) + ' من ' + pickNum(FINDER_QUESTIONS.length)
-        : 'Question ' + (finderState.step + 1) + ' of ' + FINDER_QUESTIONS.length;
-      body.innerHTML =
-        '<div class="finder-progress"><span>' + stepText + '</span><div class="finder-progress-bar"><span style="width:' + pct + '%"></span></div></div>' +
-        '<h3 class="finder-q-title">' + escapeHtml(q.title) + '</h3>' +
-        '<p class="finder-q-sub">' + escapeHtml(q.sub) + '</p>' +
-        '<div class="finder-options">' +
-          q.options.map(function (opt) {
-            var sel = finderState[q.key] === opt.val ? ' is-selected' : '';
-            return '<button type="button" class="finder-opt-btn' + sel + '" data-finder-pick="' + opt.val + '">' +
-              '<strong>' + escapeHtml(opt.title) + '</strong>' +
-              '<small>' + escapeHtml(opt.desc) + '</small></button>';
-          }).join('') +
-        '</div>' +
-        '<div class="finder-nav">' +
-          (finderState.step > 0
-            ? '<button type="button" class="btn btn-outline-dark btn-sm" data-finder-back>' + (ar ? '→ السابق' : '← Back') + '</button>'
-            : '<span></span>') +
-          '<button type="button" class="collection-link" data-open-dialog="search-dialog">' + (ar ? 'ابحث باسم براند بدل الاختبار' : 'Know a designer? Search instead') + '</button>' +
-        '</div>';
-      return;
+    const dialog = finderDialog();
+    const body = dialog.querySelector('#finder-body');
+    const version = ++viewVersion;
+    dialog.querySelector('[data-finder-back]').hidden = step === 0;
+    function display(markup) {
+      body.innerHTML = markup;
+      body.scrollTop = 0;
+      if (!dialog.hidden) body.querySelector('h3')?.focus({preventScroll:true});
     }
-
-    body.innerHTML = '<p class="text-muted">' + (ar ? 'جارٍ اختيار أفضل العطور لك…' : 'Matching your scents…') + '</p>';
-    loadCatalog().then(function (items) {
-      var scents = items.filter(function (it) { return it.family !== 'BUNDLE' && it.family !== 'SAMPLER'; });
-      var ranked = scoreScents(scents, finderState);
-      if (!ranked.length) return;
-
-      var best = ranked[0].scent;
-      var rest = ranked.slice(1);
-      var saferObj = rest.find(function (r) { return (r.scent.intensity || 4) <= (best.intensity || 4) && r.scent.id !== best.id; }) || rest[0];
-      var safer = saferObj ? saferObj.scent : ranked[1].scent;
-      var bolderObj = rest.find(function (r) { return r.scent.id !== safer.id && (r.scent.intensity || 4) >= (best.intensity || 4); }) ||
-        rest.find(function (r) { return r.scent.id !== safer.id; });
-      var bolder = bolderObj ? bolderObj.scent : ranked[2].scent;
-
-      var topThree = [
-        { scent: best, badge: ar ? 'أفضل ترشيح لك' : 'Best Match' },
-        { scent: safer, badge: ar ? 'اختيار آمن ومتوازن' : 'Safer / Versatile Pick' },
-        { scent: bolder, badge: ar ? 'اختيار أجرأ وأقوى' : 'Bolder Statement Pick' }
-      ];
-
-      // Fill remaining 3 slots for a complete 6-scent editable Discovery Kit
-      var sixIds = topThree.map(function (t) { return t.scent.id; });
-      ranked.forEach(function (r) {
-        if (sixIds.length < 6 && sixIds.indexOf(r.scent.id) === -1) {
-          sixIds.push(r.scent.id);
-        }
+    if (step >= 2 && !scents.length) {
+      display(`<p role="status">${t('Loading fragrances…','بنحمّل العطور…')}</p>`);
+      loadCatalog().then(items=>{
+        if (version !== viewVersion) return;
+        scents = items.filter(s=>s.vibe && s.intensity && s.occasions && s.notes);
+        if (scents.length < 6) {
+          scents = [];
+          catalogPromise = catalogCache = null;
+          display(`<h3 tabindex="-1">${t('Could not load fragrances','العطور ما اتحمّلتش')}</h3><button class="btn btn-primary" data-finder-retry>${t('Try again','حاول تاني')}</button>`);
+        } else renderFinder();
       });
-      var kitUrl = storePrefix + 'perfumes/tester-kit/?preselect=' + encodeURIComponent(sixIds.join(',')) + '&from=quiz';
-
-      body.innerHTML =
-        '<p class="finder-q-sub" style="margin-bottom:12px;">' +
-          (ar ? 'بناءً على إجاباتك، دي أفضل ٣ عطور من إيسنس تبدأ بيهم:' : 'Based on your answers, here are your top 3 ESSENCE matches:') +
-        '</p>' +
-        '<div class="finder-results">' +
-          topThree.map(function (entry) {
-            var s = entry.scent;
-            var title = itemTitle(s);
-            var insp = itemInspired(s);
-            var reason = ar ? (s.arImpression || s.arMood || '') : (s.impression || s.mood || '');
-            var meta = (ar ? s.arLongevity : s.longevity) + ' · ' + (ar ? s.arSeasonTag : s.seasonTag);
-            return '<div class="finder-match-card">' +
-              '<img src="' + escapeHtml(imgUrl(s.img)) + '" alt="' + escapeHtml(title) + '" width="68" height="85" loading="lazy">' +
-              '<div>' +
-                '<span class="finder-match-badge">' + escapeHtml(entry.badge) + '</span>' +
-                '<div class="finder-match-title"><a href="' + escapeHtml(productUrl(s)) + '">' + escapeHtml(title) + '</a><span class="finder-match-price">' + fmt(s.price) + ' ' + escapeHtml(T.currency) + '</span></div>' +
-                '<p class="finder-match-inspired">' + escapeHtml(insp) + '</p>' +
-                '<p class="finder-match-reason">' + escapeHtml(reason) + '</p>' +
-                '<div class="finder-match-meta">' + escapeHtml(meta) + '</div>' +
-              '</div></div>';
-          }).join('') +
-          '<div class="finder-kit-cta">' +
-            '<a class="btn btn-primary btn-block" href="' + escapeHtml(kitUrl) + '">' +
-              (ar ? 'جرّب الـ ٣ دول + ٣ ترشيحات في مجموعة التجربة (٤٥٠ ج.م)' : 'Try These + 3 Matches in the Discovery Kit (450 EGP)') +
-            '</a>' +
-            '<p>' + (ar ? 'هنجهّزلك الـ ٦ عينات × ٥ مل تلقائياً وتقدر تعدّل أي عطر قبل الإضافة. مبلغ ٤٥٠ ج.م يُخصم بالكامل من أول زجاجة ١٠٠ مل.' : 'Pre-fills 6 × 5 ml sprays for you (fully editable). Full 450 EGP credited back toward your first 100 ml bottle.') + '</p>' +
-          '</div>' +
-        '</div>' +
-        '<div class="finder-nav">' +
-          '<button type="button" class="btn btn-outline-dark btn-sm" data-finder-restart>' + (ar ? 'إعادة الاختبار' : 'Retake quiz') + '</button>' +
-          '<a class="collection-link" href="' + escapeHtml(storePrefix + 'collections/') + '">' + (ar ? 'تصفّح الـ ١٥ عطر' : 'Browse all 15 scents') + '</a>' +
-        '</div>';
-    });
+      return;
+    }
+    display(step < questions.length ? questionView(questions[step]) : comparisonView());
   }
 
-  function pickNum(n) {
-    return ar ? n.toLocaleString('ar-EG') : String(n);
-  }
-
-  document.addEventListener('click', function (e) {
-    var openFinder = e.target.closest('[data-open-finder]');
-    if (openFinder) {
+  document.addEventListener('click', function(e) {
+    const open = e.target.closest('[data-open-finder]');
+    if (open) {
       e.preventDefault();
-      finderState = { step: 0, occasion: null, vibe: null, intensity: null };
-      ensureFinderDialog();
+      finderDialog();
       renderFinder();
-      openDialog('scent-finder-dialog', openFinder);
-      window.trackEvent('open_scent_finder', { lang: LANG });
+      openDialog('scent-finder-dialog',open);
+      window.trackEvent('open_scent_finder',{lang:LANG});
       return;
     }
-    var pickOpt = e.target.closest('[data-finder-pick]');
-    if (pickOpt) {
-      var q = FINDER_QUESTIONS[finderState.step];
-      if (q) {
-        finderState[q.key] = pickOpt.getAttribute('data-finder-pick');
-        finderState.step += 1;
-        renderFinder();
+    const pick = e.target.closest('[data-finder-pick]');
+    if (pick) {
+      const q = questions[step];
+      answers[q.key] = q.options[Number(pick.dataset.finderPick)][0];
+      if (q.key === 'intensity') {
+        pick.parentElement.querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',String(b===pick)));
+        document.querySelector('[data-finder-show]').disabled = false;
+        return;
       }
+      step++;
+    } else if (e.target.closest('[data-finder-swap]')) {
+      const index = Number(e.target.closest('[data-finder-swap]').dataset.finderSwap);
+      const order = answers.order ? answers.order.slice() : rankScents().map(x=>x.s.id);
+      // Rotate the next candidate into this slot and keep both other choices pinned.
+      const next = order.splice(3,1)[0];
+      order.push(order[index]);
+      order[index] = next;
+      answers.order = order;
+      rememberFinder();
+      const body = document.getElementById('finder-body');
+      body.innerHTML = comparisonView();
+      body.querySelectorAll('[data-finder-swap]')[index].focus({preventScroll:true});
       return;
-    }
-    if (e.target.closest('[data-finder-back]')) {
-      finderState.step = Math.max(0, finderState.step - 1);
-      renderFinder();
-      return;
-    }
-    if (e.target.closest('[data-finder-restart]')) {
-      finderState = { step: 0, occasion: null, vibe: null, intensity: null };
-      renderFinder();
-      return;
-    }
+    } else if (e.target.closest('[data-finder-show]')) {
+      step = questions.length;
+      delete answers.order;
+      rememberFinder();
+      window.trackEvent('scent_finder_complete',{lang:LANG});
+    } else if (e.target.closest('[data-finder-back]')) {
+      step = Math.max(0,step-1);
+    } else if (e.target.closest('[data-finder-restart]')) {
+      step = 0;
+      answers = {};
+      try { sessionStorage.removeItem(finderKey); } catch (_) {}
+    } else if (!e.target.closest('[data-finder-retry]')) return;
+    renderFinder();
+  });
+  document.addEventListener('change', e=>{
+    if (e.target.id==='finder-favourite') answers.favourite = e.target.value;
   });
 
   /* 2. Upgrade "Find my scent" / "اختار عطرك" button on homepage to open real Scent Finder */
